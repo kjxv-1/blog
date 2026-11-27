@@ -3,7 +3,7 @@ title: Webshare 住宅代理购买与首次使用图文教程
 description: 按现有截图说明静态住宅套餐选择、连接信息查看、代理替换和美国及英国出口检测。
 tutorial: true
 slug: webshare
-cover:
+cover: images/fm.png
 date: 2026-11-09
 updated: 2026-11-09
 tags: [住宅IP购买与首次使用教程]

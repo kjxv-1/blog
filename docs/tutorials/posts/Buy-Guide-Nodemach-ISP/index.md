@@ -3,7 +3,7 @@ title: NodeMach 住宅 IP 选购与检测图文教程
 description: 结合原 VIRCS 产品分类和 AT&T 出口检测截图，区分住宅代理、专线隧道与住宅 VPS。
 tutorial: true
 slug: nodemach-isp
-cover:
+cover: images/fm.png
 date: 2026-11-09
 updated: 2026-11-09
 tags: [住宅IP购买与首次使用教程]
