@@ -1,0 +1,2027 @@
+<!DOCTYPE html><html lang="zh" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="结合原文 15 张真实操作截图，说明 Cloudflare 域名接入、DNS 小黄云与严格加密模式，再补充 3X-UI 证书、入站及客户端配置。">
+      
+      
+      
+        <link rel="canonical" href="https://kjxv.net/tutorials/cloudflare-cdn/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cloudflare CDN 中转图文教程｜3X-UI 配置 WebSocket＋TLS - 小V博客</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/wg-live.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/tutorials.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3329871586585255" crossorigin="anonymous"></script>
+    <meta name="google-site-verification" content="dBT_Fsw_ztEwI4nvv53xoEy1Sj9GchxnOpdOwd3NhME">
+
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cloudflare-cdn" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="小V博客" class="md-header__button md-logo" aria-label="小V博客" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            小V博客
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cloudflare CDN 中转图文教程｜3X-UI 配置 WebSocket＋TLS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo" aria-label="切换到深色模式" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo" aria-label="切换到浅色模式" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../blog/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  视频文档
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  图文教程
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../recommend/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  推荐资源
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  关于本站
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../privacy/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  隐私政策
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../disclaimer/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  免责声明
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../services/remote-support/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  技术支持
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+  
+    <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap"><div class="md-sidebar__inner">
+        <nav class="tutorial-mobile-site-nav" aria-label="全站导航">
+          <label class="tutorial-drawer-close" for="__drawer">← 小V博客</label>
+          
+            <a class="tutorial-global-link" href="../..">首页</a>
+          
+            <a class="tutorial-global-link" href="../../blog/">视频文档</a>
+          
+            <a class="tutorial-global-link is-active" href="../">图文教程</a>
+          
+            <a class="tutorial-global-link" href="../../recommend/">推荐资源</a>
+          
+            <a class="tutorial-global-link" href="../../about/">关于本站</a>
+          
+            <a class="tutorial-global-link" href="../../privacy/">隐私政策</a>
+          
+            <a class="tutorial-global-link" href="../../disclaimer/">免责声明</a>
+          
+            <a class="tutorial-global-link" href="../../services/remote-support/">技术支持</a>
+          
+        </nav>
+        <nav class="tutorial-sidebar" aria-label="图文教程导航">
+  <a class="tutorial-sidebar__back" href="../">← 图文教程</a>
+  
+    <section class="tutorial-metadata" aria-label="文章信息">
+      <h2>文章信息</h2>
+      <p>发布：<time datetime="2026-11-23">2026-11-23</time></p>
+      <p>更新：<time datetime="2026-11-23">2026-11-23</time></p>
+      <p>约 24 分钟阅读</p>
+      
+    </section>
+  
+  <a class="tutorial-filter " href="../">全部教程 <span>8</span></a>
+  <a class="tutorial-filter " href="../common/">常用教程 <span>7</span></a>
+  <h2>按标签查看</h2>
+  <ul class="tutorial-tag-list">
+    
+      <li><a class="tutorial-filter " href="../tags/vps%E8%B4%AD%E4%B9%B0%E4%B8%8E%E9%A6%96%E6%AC%A1%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">VPS购买与首次使用教程 <span>5</span></a></li>
+    
+      <li><a class="tutorial-filter " href="../tags/%E4%BD%8F%E5%AE%85ip%E8%B4%AD%E4%B9%B0%E4%B8%8E%E9%A6%96%E6%AC%A1%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">住宅IP购买与首次使用教程 <span>2</span></a></li>
+    
+      <li><a class="tutorial-filter " href="../tags/cloudflare/">Cloudflare <span>1</span></a></li>
+    
+      <li><a class="tutorial-filter " href="../tags/%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/">网络搭建 <span>1</span></a></li>
+    
+  </ul>
+  
+    <div class="tutorial-mobile-toc">
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        
+
+<li class="md-nav__item">
+  <a href="#cloudflare-cdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ☁️ Cloudflare CDN 中转图文教程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="☁️ Cloudflare CDN 中转图文教程">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧭 先看是否适用
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧭 先看是否适用">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些节点可以这样接入
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先看懂整条连接路径
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧰 操作前准备好
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🌐 第一步接入域名
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🌐 第一步接入域名">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cloudflare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已经使用 Cloudflare 的域名
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登录账号并添加域名
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选择套餐并核对解析
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更换域名名称服务器
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对照旧版快速入门向导
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🟠 第二步添加解析
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-cert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔐 第三步准备证书
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔐 第三步准备证书">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分清边缘证书和源站证书
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式一：沿用已有的有效证书
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cloudflare_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式二：创建 Cloudflare 源站证书
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-inbound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🖥️ 第四步配置入站
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🖥️ 第四步配置入站">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基础与传输配置
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在入站中填写证书
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设置分享地址并保存
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ 第五步核对代理
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📲 第六步配置客户端
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 第七步检查效果
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ 第七步检查效果">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        检查解析是否生效
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        检查连接及实际用途
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔎 连接失败怎么查
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔎 连接失败怎么查">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        仍不通时保留哪些信息
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 参考与延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+      
+    </ul>
+  
+</nav>
+
+<aside class="sidebar-support" aria-label="咨询与联系">
+  <div class="sidebar-support__title">💬 咨询与联系</div>
+  <a href="https://t.me/kejixiaov" target="_blank" rel="noopener noreferrer" aria-label="通过 Telegram 联系技术人员">
+    <img src="../../assets/images/telegram-contact.png" alt="Telegram 联系二维码">
+  </a>
+  <div class="sidebar-support__hint">如需进一步咨询，请扫描二维码通过 Telegram 联系</div>
+</aside></div>
+  
+</nav>
+      </div></div>
+    </div>
+    <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+      <div class="md-sidebar__scrollwrap"><div class="md-sidebar__inner">
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        
+
+<li class="md-nav__item">
+  <a href="#cloudflare-cdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ☁️ Cloudflare CDN 中转图文教程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="☁️ Cloudflare CDN 中转图文教程">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧭 先看是否适用
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧭 先看是否适用">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些节点可以这样接入
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先看懂整条连接路径
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧰 操作前准备好
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🌐 第一步接入域名
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🌐 第一步接入域名">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cloudflare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        已经使用 Cloudflare 的域名
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登录账号并添加域名
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选择套餐并核对解析
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更换域名名称服务器
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对照旧版快速入门向导
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🟠 第二步添加解析
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-cert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔐 第三步准备证书
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔐 第三步准备证书">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分清边缘证书和源站证书
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式一：沿用已有的有效证书
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cloudflare_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式二：创建 Cloudflare 源站证书
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-inbound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🖥️ 第四步配置入站
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🖥️ 第四步配置入站">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基础与传输配置
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在入站中填写证书
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设置分享地址并保存
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛡️ 第五步核对代理
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📲 第六步配置客户端
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 第七步检查效果
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ 第七步检查效果">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        检查解析是否生效
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        检查连接及实际用途
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔎 连接失败怎么查
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔎 连接失败怎么查">
+      <ul class="md-nav__list">
+        
+          
+
+<li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        仍不通时保留哪些信息
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+        
+          
+
+<li class="md-nav__item">
+  <a href="#cf-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 参考与延伸阅读
+      
+    </span>
+  </a>
+  
+</li>
+
+        
+      </ul>
+    </nav>
+  
+</li>
+
+      
+    </ul>
+  
+</nav>
+
+<aside class="sidebar-support" aria-label="咨询与联系">
+  <div class="sidebar-support__title">💬 咨询与联系</div>
+  <a href="https://t.me/kejixiaov" target="_blank" rel="noopener noreferrer" aria-label="通过 Telegram 联系技术人员">
+    <img src="../../assets/images/telegram-contact.png" alt="Telegram 联系二维码">
+  </a>
+  <div class="sidebar-support__hint">如需进一步咨询，请扫描二维码通过 Telegram 联系</div>
+</aside>
+      </div></div>
+    </div>
+  
+
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  <div class="tutorial-article">
+    <div class="tutorial-article__tags" aria-label="文章标签">
+      
+        <a href="../tags/cloudflare/">Cloudflare</a>
+      
+        <a href="../tags/%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/">网络搭建</a>
+      
+    </div>
+    <h1 id="cloudflare-cdn">☁️ Cloudflare CDN 中转图文教程</h1>
+<p>VPS 原来的 IP 直连不稳定，或者部分网络访问不了时，可以尝试让客户端先连接 Cloudflare，再由 Cloudflare 转发到 VPS。本文以 <strong>3X-UI 的 VLESS＋WebSocket＋TLS</strong> 为例，说明域名、证书、入站和客户端应该怎样配合。</p>
+<p><strong>先记住：这是增加一条连接路径，速度和可用性需要实际测试。</strong> 它不会修复 VPS 本身，也不保证接入后一定更快。只有“本地能连接 Cloudflare、Cloudflare 也能连接 VPS”这两段都正常，才有机会改善原来的连接问题。</p>
+<blockquote>
+<p><strong>配图说明：</strong> Cloudflare 操作过程引用 ifeng／HiFeng's Blog <a href="https://www.hicairo.com/post/24">原文</a>的 <strong>15 张真实截图</strong>，保留原有水印和标注，图下注明原图编号。这些是 <strong>2022 年的界面</strong>，请结合每步的当前设置说明操作；原文未展示的证书与 3X-UI 参数部分，使用本站补充的说明及示意图。原图许可见<a href="#cf-references">文末来源说明</a>。</p>
+</blockquote>
+<p><a href="#cf-scope">查看适用范围</a> · <a href="#cf-domain">开始配置</a> · <a href="#cf-client">客户端对照</a> · <a href="#cf-errors">连接排查</a></p>
+<h2 id="cf-scope">🧭 先看是否适用</h2>
+<h3 id="_1">哪些节点可以这样接入</h3>
+<p>Cloudflare 普通“小黄云”代理面向 HTTP／HTTPS，支持 WebSocket。本文使用的连接组合是 <strong>VLESS＋WebSocket（WS）＋TLS</strong>，不能把其他节点的地址改成域名后就直接套用。<a href="https://developers.cloudflare.com/network/websockets/">Cloudflare WebSocket 说明</a>和<a href="https://developers.cloudflare.com/fundamentals/reference/network-ports/">代理端口说明</a>列出了相关能力与限制。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">当前节点或需求</th>
+<th style="text-align: left;">本文方案是否适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">VLESS／VMess＋WS＋TLS</td>
+<td style="text-align: left;">属于可通过普通 CDN 代理的组合；本文具体演示 VLESS</td>
+</tr>
+<tr>
+<td style="text-align: left;">VLESS＋TCP／RAW＋REALITY</td>
+<td style="text-align: left;">不能照搬；应另外创建本文的 WS＋TLS 入站</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hysteria2、TUIC、WireGuard、普通 SSH</td>
+<td style="text-align: left;">不能直接通过普通小黄云中转这些原生协议</td>
+</tr>
+<tr>
+<td style="text-align: left;">VPS 已关机、欠费，或 Cloudflare 到源站也不通</td>
+<td style="text-align: left;">先处理源站问题，开启代理不能解决</td>
+</tr>
+<tr>
+<td style="text-align: left;">希望目标网站看到住宅 IP</td>
+<td style="text-align: left;">CDN 只改变入口路径；本例访问外网时仍从 VPS 出口出去</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">关于传输方式的选择</p>
+<p>本文选择 WS 是为了讲清楚兼容常见客户端的 CDN 接入流程。Xray 官方目前建议新部署评估 XHTTP，以减少 WebSocket 的明显流量特征；本文不把 WS 作为所有环境的性能或隐蔽性首选。参见 <a href="https://xtls.github.io/config/transports/websocket.html">Xray WebSocket 文档</a>。</p>
+</div>
+<h3 id="_2">先看懂整条连接路径</h3>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/01-network.svg" data-desc-position="bottom"><img alt="连接路径示意：客户端通过 TLS 连接 Cloudflare，Cloudflare 再通过 TLS 连接 VPS 上的 3X-UI 入站；访问外网时使用 VPS 出口" src="../posts/2026-11-23-Cloudflare-CDN/images/01-network.svg"></a></p>
+<p><small>本站补充示意图：用于说明连接路径。</small></p>
+<p>这里有<strong>两段独立的 TLS 连接</strong>：客户端验证 Cloudflare 的边缘证书，Cloudflare 验证 VPS 上的源站证书。Cloudflare 会终止外层 TLS，因此需要把它视为受信任的中间服务；这不等于目标网站自身的 HTTPS 加密也自动被解开。</p>
+<p>“小黄云隐藏源站 IP”指正常 DNS 查询返回 Cloudflare 的入口地址，<strong>不代表源站从此绝对不会暴露</strong>；历史解析、其他直连记录及源站服务仍可能泄露地址。<a href="https://developers.cloudflare.com/dns/proxy-status/">代理状态说明</a></p>
+<h2 id="cf-ready">🧰 操作前准备好</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">需要准备</th>
+<th style="text-align: left;">具体要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">自己的域名</td>
+<td style="text-align: left;">能修改域名的 DNS／Nameserver 设置</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cloudflare 账号</td>
+<td style="text-align: left;">可管理该域名；本文用普通代理功能，不需要 Workers 或 Tunnel</td>
+</tr>
+<tr>
+<td style="text-align: left;">一台 VPS</td>
+<td style="text-align: left;">能通过 SSH、厂商控制台等方式管理，且 Cloudflare 能访问其入站端口</td>
+</tr>
+<tr>
+<td style="text-align: left;">已安装的 3X-UI</td>
+<td style="text-align: left;">能正常打开管理面板；未安装可先看<a href="../../blog/2026/10/16/uszhibo/">本站 3X-UI 视频文档</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">客户端</td>
+<td style="text-align: left;">本文以 v2rayN 为例，其他客户端按相同参数配置</td>
+</tr>
+<tr>
+<td style="text-align: left;">可用的 TCP 端口</td>
+<td style="text-align: left;">本例用 <code>443</code>；确认没有与现有网站、面板或节点冲突</td>
+</tr>
+</tbody>
+</table>
+<p>建议<strong>新增一条入站</strong>，调通后再决定是否长期使用。保留原来的可用节点，方便比较效果和切换。</p>
+<p><strong>本文统一使用以下示例：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">示例值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">主域名</td>
+<td style="text-align: left;"><code>example.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">节点域名</td>
+<td style="text-align: left;"><code>proxy.example.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">VPS 公网 IPv4</td>
+<td style="text-align: left;"><code>203.0.113.10</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">节点端口</td>
+<td style="text-align: left;"><code>443</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">WS 路径</td>
+<td style="text-align: left;"><code>/cf-ws-a7f3</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">用户 UUID</td>
+<td style="text-align: left;">由你自己的 3X-UI 生成</td>
+</tr>
+</tbody>
+</table>
+<p><strong>域名、IP 和路径都只是示例。</strong> <code>203.0.113.10</code> 是文档示例地址，不能用于实际连接。把域名和 IP 换成自己的；路径也建议自行设置，并确保两端完全一致。</p>
+<h2 id="cf-domain">🌐 第一步接入域名</h2>
+<h3 id="cloudflare">已经使用 Cloudflare 的域名</h3>
+<p>如果域名已经在你的 Cloudflare 账号中，且状态为 <strong>Active／已激活</strong>，直接进入下一步添加节点解析，不必重新修改 Nameserver。</p>
+<h3 id="_3">登录账号并添加域名</h3>
+<p>打开 <a href="https://dash.cloudflare.com/">Cloudflare 控制台</a>，使用自己的账号登录。没有账号时，从注册入口完成注册，再进入控制台。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-01.webp" data-desc-position="bottom"><img alt="原文图01：Cloudflare 登录页面，包含邮箱、密码、登录和注册入口" src="../posts/2026-11-23-Cloudflare-CDN/images/source-01.webp"></a></p>
+<p><small>原文图01 · 登录页面（2022 年界面）。</small></p>
+<p>原文从左侧 <strong>“网站”→“添加站点”</strong> 开始。当前界面若显示 <strong>Domains／域名</strong>或 <strong>Onboard a domain／接入域名</strong>，进入的是同一类域名接入流程。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-02.webp" data-desc-position="bottom"><img alt="原文图02：左侧选择网站，点击添加站点按钮" src="../posts/2026-11-23-Cloudflare-CDN/images/source-02.webp"></a></p>
+<p><small>原文图02 · “网站／添加站点”入口，红框和箭头为原作者标注。</small></p>
+<p>填写<strong>自己拥有的主域名</strong>，例如本文用作占位的 <code>example.com</code>，然后继续。此处先接入主域名，节点子域名 <code>proxy.example.com</code> 在第二步的 DNS 记录中建立。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-03.webp" data-desc-position="bottom"><img alt="原文图03：添加站点页面的主域名输入框与添加按钮" src="../posts/2026-11-23-Cloudflare-CDN/images/source-03.webp"></a></p>
+<p><small>原文图03 · 主域名填写位置。图中 baidu.com 是原文的演示内容，请换成自己的域名。</small></p>
+<h3 id="_4">选择套餐并核对解析</h3>
+<p>按自己的需要选择套餐。仅复现本文的普通 WebSocket 代理流程时，可以选择 <strong>Free／免费方案</strong>；不需要为了跟着本教程操作而购买图中的付费套餐。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-04.webp" data-desc-position="bottom"><img alt="原文图04：套餐选择页面底部的Free免费方案及继续按钮" src="../posts/2026-11-23-Cloudflare-CDN/images/source-04.webp"></a></p>
+<p><small>原文图04 · Free 方案位置；图中的付费价格为历史界面信息。</small></p>
+<p>接下来检查 Cloudflare 扫描、导入的 DNS 记录。原文截图演示从空列表继续；<strong>如果你的域名已有网站或邮箱，要先补齐现有记录，再继续</strong>，尤其核对 A、AAAA、CNAME、MX 和 TXT。节点专用记录也可以在完成接入后按第二步添加。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-05.webp" data-desc-position="bottom"><img alt="原文图05：接入向导的DNS记录检查页面、橙色和灰色代理状态说明及继续按钮" src="../posts/2026-11-23-Cloudflare-CDN/images/source-05.webp"></a></p>
+<p><small>原文图05 · DNS 记录检查页；空列表是原文示例，不表示需要删除已有解析。</small></p>
+<h3 id="_5">更换域名名称服务器</h3>
+<p>Cloudflare 会分配一组 Nameserver／名称服务器。复制<strong>自己页面显示的值</strong>，到域名注册商的名称服务器设置中更换，保存后回到 Cloudflare 检查激活状态。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-06.webp" data-desc-position="bottom"><img alt="原文图06：Cloudflare名称服务器分配结果及完成检查按钮" src="../posts/2026-11-23-Cloudflare-CDN/images/source-06.webp"></a></p>
+<p><small>原文图06 · 复制当前域名分配的 Nameserver；不要照抄截图中的服务器名称。</small></p>
+<p>如果原注册商处已经启用 DNSSEC，应按迁移流程先关闭旧的 DNSSEC／移除旧 DS 记录，再切换 Nameserver；接入成功后可重新启用 Cloudflare DNSSEC。带着旧 DS 记录直接更换，可能造成解析失败。具体顺序见<a href="https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/">官方域名接入指南</a>。</p>
+<p>域名显示 <strong>Active／已激活</strong>后，再继续后面的配置。若域名原本就由 Cloudflare Registrar 注册并使用 Cloudflare 名称服务器，通常无需另到注册商更换。</p>
+<h3 id="_6">对照旧版快速入门向导</h3>
+<p>原文接下来展示了五张快速入门截图。它们完整保留在下方，方便对照旧教程；<strong>当前界面没有这个向导时，可以直接进入第二步，不必寻找已经取消的选项。</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">原文截图中的项目</th>
+<th style="text-align: left;">本文应怎样处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">图07：自动 HTTPS 重写</td>
+<td style="text-align: left;">用于网页资源的 HTTP 链接重写，不是 WS 节点接通的必需设置</td>
+</tr>
+<tr>
+<td style="text-align: left;">图08：始终使用 HTTPS</td>
+<td style="text-align: left;">用于把 HTTP 请求重定向到 HTTPS；本文客户端直接使用 TLS，不靠重定向建立 WS</td>
+</tr>
+<tr>
+<td style="text-align: left;">图09：Auto Minify</td>
+<td style="text-align: left;">已弃用，跳过；不用再勾选图中的 JS／CSS／HTML</td>
+</tr>
+<tr>
+<td style="text-align: left;">图10：Brotli 独立开关</td>
+<td style="text-align: left;">旧开关已弃用，跳过；不需要为了中转节点重现这个界面</td>
+</tr>
+<tr>
+<td style="text-align: left;">图11：向导摘要／完成</td>
+<td style="text-align: left;">仅表示结束旧向导，不代表节点、证书或源站已配置完成</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://developers.cloudflare.com/ssl/edge-certificates/additional-options/automatic-https-rewrites/">自动 HTTPS 重写</a>与<a href="https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/">始终使用 HTTPS</a>的作用见官方说明；Auto Minify 和 Brotli 旧设置的变更见<a href="https://developers.cloudflare.com/fundamentals/api/reference/deprecations/">官方弃用记录</a>。</p>
+<details class="note">
+<summary>展开原文图07—11：旧版快速入门界面</summary>
+<p><strong>原文图07：自动 HTTPS 重写。</strong> 图中开启的是网页链接重写功能，不替代入站的 TLS 设置。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-07.webp" data-desc-position="bottom"><img alt="原文图07：旧版快速入门向导中的自动HTTPS重写开关" src="../posts/2026-11-23-Cloudflare-CDN/images/source-07.webp"></a></p>
+<p><strong>原文图08：始终使用 HTTPS。</strong> 开启前应确认该域名下已有业务支持 HTTPS；无需为了本文节点改变其他站点的设置。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-08.webp" data-desc-position="bottom"><img alt="原文图08：旧版快速入门向导中的始终使用HTTPS开关" src="../posts/2026-11-23-Cloudflare-CDN/images/source-08.webp"></a></p>
+<p><strong>原文图09：Auto Minify，当前跳过。</strong> 原文勾选了 JavaScript、CSS 和 HTML；此旧功能现已弃用。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-09.webp" data-desc-position="bottom"><img alt="原文图09：旧版Auto Minify的JavaScript、CSS和HTML勾选项，当前已弃用" src="../posts/2026-11-23-Cloudflare-CDN/images/source-09.webp"></a></p>
+<p><strong>原文图10：Brotli 旧开关，当前跳过。</strong> 这张图用于历史界面对照。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-10.webp" data-desc-position="bottom"><img alt="原文图10：旧版Brotli压缩开关，当前独立设置已弃用" src="../posts/2026-11-23-Cloudflare-CDN/images/source-10.webp"></a></p>
+<p><strong>原文图11：完成旧版向导。</strong> 之后仍需添加节点解析、配置源站证书和入站，并检查加密模式。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-11.webp" data-desc-position="bottom"><img alt="原文图11：旧版快速入门向导摘要及完成按钮" src="../posts/2026-11-23-Cloudflare-CDN/images/source-11.webp"></a></p>
+</details>
+<h2 id="cf-dns">🟠 第二步添加解析</h2>
+<p>进入该域名的 <strong>DNS → Records／记录</strong>，找到 <strong>添加记录／Add record</strong>。原文截图用红框标出了 DNS 菜单和按钮：</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-13.webp" data-desc-position="bottom"><img alt="原文图13：在Cloudflare中选择DNS菜单，点击添加记录" src="../posts/2026-11-23-Cloudflare-CDN/images/source-13.webp"></a></p>
+<p><small>原文图13 · DNS 菜单与“添加记录”入口。</small></p>
+<p>添加一条专门用于节点的解析，填写值按下表替换为自己的信息：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">字段</th>
+<th style="text-align: left;">本例填写</th>
+<th style="text-align: left;">注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">类型／Type</td>
+<td style="text-align: left;"><code>A</code></td>
+<td style="text-align: left;">VPS 使用 IPv4 时选 A</td>
+</tr>
+<tr>
+<td style="text-align: left;">名称／Name</td>
+<td style="text-align: left;"><code>proxy</code></td>
+<td style="text-align: left;">在 example.com 下生成 proxy.example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">IPv4 地址／Content</td>
+<td style="text-align: left;">你自己的 VPS 公网 IPv4</td>
+<td style="text-align: left;">本例 <code>203.0.113.10</code> 仅作演示</td>
+</tr>
+<tr>
+<td style="text-align: left;">代理状态／Proxy status</td>
+<td style="text-align: left;"><strong>Proxied／已代理，橙色小云朵</strong></td>
+<td style="text-align: left;">灰色 DNS only 只是解析，不会中转</td>
+</tr>
+<tr>
+<td style="text-align: left;">TTL</td>
+<td style="text-align: left;">Auto／自动</td>
+<td style="text-align: left;">保持默认</td>
+</tr>
+</tbody>
+</table>
+<p>下面是原文添加 A 记录的真实操作界面。选择类型、填写名称和源站 IP，保持橙色代理状态，然后保存：</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-14.webp" data-desc-position="bottom"><img alt="原文图14：新增A记录时填写名称和IPv4地址、开启橙色代理并点击保存" src="../posts/2026-11-23-Cloudflare-CDN/images/source-14.webp"></a></p>
+<p><small>原文图14 · 原图使用名称 example、IP 199.59.148.8；这些不是本文要求填写的值。本文的名称示例是 proxy，IP 必须换成你自己的 VPS 公网 IP。</small></p>
+<p>保存后，在记录列表中核对这条记录的类型、名称和内容，并确认显示<strong>橙色云朵／已代理</strong>：</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-15.webp" data-desc-position="bottom"><img alt="原文图15：保存后的A记录列表中显示橙色云朵与已代理状态" src="../posts/2026-11-23-Cloudflare-CDN/images/source-15.webp"></a></p>
+<p><small>原文图15 · 保存后的代理状态。应检查你刚创建的那条节点记录。</small></p>
+<p>如果只使用 IPv6 回源，则改为 <strong>AAAA 记录＋VPS 公网 IPv6</strong>，并确认入站监听 IPv6、IPv6 防火墙放行且 Cloudflare 能回源。先用一个已确认可达的源站地址调通，再考虑增加另一种地址。</p>
+<p><strong>不要填写 3X-UI 管理面板的网址，也不要把端口写进 DNS 地址栏。</strong> DNS 记录填的是源站 IP；节点端口稍后在入站和客户端里配置。</p>
+<p>通过<a href="https://developers.cloudflare.com/dns/proxy-status/">代理状态说明</a>可以确认：橙色记录正常生效后，公开解析返回的是 Cloudflare 地址。仅仅把域名托管到 Cloudflare，或者使用其公共 DNS，并不等于已经启用代理。</p>
+<h2 id="cf-cert">🔐 第三步准备证书</h2>
+<h3 id="_7">分清边缘证书和源站证书</h3>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/03-tls.svg" data-desc-position="bottom"><img alt="两段 TLS 与证书示意：客户端信任 Cloudflare 边缘证书，Cloudflare 在 Full strict 下验证 VPS 的源站证书，Origin CA 证书不直接发给客户端" src="../posts/2026-11-23-Cloudflare-CDN/images/03-tls.svg"></a></p>
+<p><small>本站补充示意图：原文没有展示证书创建和安装过程，此图用于分清两段连接的证书。</small></p>
+<ul>
+<li><strong>边缘证书</strong>：客户端连接 Cloudflare 时使用。在 Cloudflare 的 <strong>SSL/TLS → Edge Certificates／边缘证书</strong> 中，确认覆盖 <code>proxy.example.com</code> 的证书状态已生效。见<a href="https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/enable-universal-ssl/">边缘证书启用说明</a>。</li>
+<li><strong>源站证书</strong>：安装到 VPS 的节点入站上，用于 Cloudflare 连接 VPS。可以使用有效的公共 CA 证书，也可以使用 Cloudflare Origin CA 证书。</li>
+</ul>
+<p>本例使用一级子域名 <code>proxy.example.com</code>。不要随意换成更深层的域名，再假定当前边缘证书也一定覆盖。</p>
+<h3 id="_8">方式一：沿用已有的有效证书</h3>
+<p>如果 VPS 已有覆盖节点域名、尚未过期的公共 CA 证书，直接在下一步入站中使用对应证书和私钥即可。使用 ACME 证书时，应保留自动续期；续期后也要让入站加载新证书。</p>
+<p>需要新申请公共证书的用户，可参考 <a href="https://github.com/MHSanaei/3x-ui/wiki/Configuration">3X-UI 官方证书配置说明</a>。DNS 验证方式可以在开启代理时使用，不必为了申请证书长期关闭小黄云。</p>
+<h3 id="cloudflare_1">方式二：创建 Cloudflare 源站证书</h3>
+<p>没有现成证书、并且这个节点准备一直通过 Cloudflare 接入时，可按以下方法创建：</p>
+<ol>
+<li>进入 <strong>SSL/TLS → Origin Server／源站服务器</strong>。</li>
+<li>在 <strong>Origin Certificates／源站证书</strong> 中选择 <strong>Create Certificate／创建证书</strong>。</li>
+<li>选择由 Cloudflare 生成私钥和 CSR，使用 RSA 或 ECC。</li>
+<li>在域名列表中确认包含你自己的节点域名，例如 <code>proxy.example.com</code>。</li>
+<li>选择有效期并创建，格式使用 <strong>PEM</strong>。</li>
+<li>分别保存 <strong>Origin Certificate／源站证书</strong>和 <strong>Private Key／私钥</strong>的完整内容，供下一步使用。离开生成页面后，私钥不能再次查看。</li>
+</ol>
+<p>私钥只放在自己的服务器或安全保存位置，不放进公开文章、截图、GitHub 仓库或分享链接中。创建步骤和适用范围见 <a href="https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/">Cloudflare Origin CA 官方说明</a>。</p>
+<div class="admonition warning">
+<p class="admonition-title">Origin CA 证书的使用位置</p>
+<p>它用于 <strong>Cloudflare → VPS</strong>，不是给普通客户端直接信任的证书。关闭小黄云后直接连接源站，可能出现“不受信任”的证书错误。不要通过开启“跳过证书验证”来掩盖这个问题；如果需要直连，应改用客户端信任的有效证书。</p>
+</div>
+<h2 id="cf-inbound">🖥️ 第四步配置入站</h2>
+<h3 id="_9">基础与传输配置</h3>
+<p>打开 3X-UI 的 <strong>入站列表 → 添加入站</strong>。本文让这个入站自己处理 TLS，不额外套一层 Nginx。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">配置位置</th>
+<th style="text-align: left;">字段</th>
+<th style="text-align: left;">本例设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基础配置</td>
+<td style="text-align: left;">备注</td>
+<td style="text-align: left;">Cloudflare-WS，或自己容易识别的名称</td>
+</tr>
+<tr>
+<td style="text-align: left;">基础配置</td>
+<td style="text-align: left;">协议</td>
+<td style="text-align: left;"><strong>VLESS</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">协议配置</td>
+<td style="text-align: left;">Decryption／解密（如提供）</td>
+<td style="text-align: left;"><strong>none</strong>，与本文客户端配置对应</td>
+</tr>
+<tr>
+<td style="text-align: left;">基础配置</td>
+<td style="text-align: left;">监听地址</td>
+<td style="text-align: left;">IPv4 本例可用 <code>0.0.0.0</code>；不要填节点域名或 Cloudflare IP</td>
+</tr>
+<tr>
+<td style="text-align: left;">基础配置</td>
+<td style="text-align: left;">端口</td>
+<td style="text-align: left;"><strong>443</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">用户／客户端</td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">在自己的面板中生成</td>
+</tr>
+<tr>
+<td style="text-align: left;">用户／客户端</td>
+<td style="text-align: left;">Flow／流控</td>
+<td style="text-align: left;"><strong>留空</strong>，不要沿用 REALITY 节点的 Vision 值</td>
+</tr>
+<tr>
+<td style="text-align: left;">传输</td>
+<td style="text-align: left;">网络／传输方式</td>
+<td style="text-align: left;"><strong>WebSocket／ws</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">传输</td>
+<td style="text-align: left;">Path／路径</td>
+<td style="text-align: left;"><code>/cf-ws-a7f3</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">传输</td>
+<td style="text-align: left;">Host（如果界面提供）</td>
+<td style="text-align: left;"><code>proxy.example.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">传输</td>
+<td style="text-align: left;">Proxy Protocol</td>
+<td style="text-align: left;"><strong>关闭</strong>；本例没有向入站发送 PROXY 协议的前置服务</td>
+</tr>
+<tr>
+<td style="text-align: left;">安全</td>
+<td style="text-align: left;">安全方式</td>
+<td style="text-align: left;"><strong>TLS</strong>，不是 REALITY</td>
+</tr>
+<tr>
+<td style="text-align: left;">安全</td>
+<td style="text-align: left;">Server Name／SNI（如提供）</td>
+<td style="text-align: left;"><code>proxy.example.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">安全</td>
+<td style="text-align: left;">ALPN（如需填写）</td>
+<td style="text-align: left;"><code>http/1.1</code>，与本文 WS 握手对应</td>
+</tr>
+</tbody>
+</table>
+<p>路径以 <code>/</code> 开头，区分大小写。第一次配置先使用普通路径，不额外加 Early Data、路径重写或其他参数，便于排查。WS 的 Host、路径与 PROXY 协议含义可参见 <a href="https://xtls.github.io/config/transports/websocket.html">Xray 官方说明</a>。</p>
+<h3 id="_10">在入站中填写证书</h3>
+<p>在这个入站的 <strong>安全 → TLS → 证书</strong>区域，按自己的情况选择：</p>
+<ul>
+<li><strong>证书内容方式</strong>：将上一节保存的完整 PEM 证书粘贴到证书栏，完整私钥粘贴到私钥栏，保留开头和结尾的标记行。</li>
+<li><strong>证书路径方式</strong>：填写这台 VPS 上实际存在的证书文件与私钥文件绝对路径，并确保运行 Xray 的进程有权读取。Docker 安装还需要使用容器内能访问到的路径。</li>
+</ul>
+<p>部分版本把证书栏标为“公钥”，这里填写的是 <strong>PEM 证书内容或证书文件路径</strong>；不是 REALITY 公钥，也不是仅粘贴证书中的一小段字符。</p>
+<p><strong>这里设置的是节点入站的 TLS，不是管理面板的 HTTPS 证书。</strong> 不要把 Origin CA 证书随意替换到平时直接访问的面板上。</p>
+<h3 id="_11">设置分享地址并保存</h3>
+<p>如果界面提供 <strong>分享地址策略</strong>，选择 <strong>自定义</strong>，分享地址填写 <code>proxy.example.com</code>，避免导出的链接仍带源站 IP。不同版本的导出功能可能不同，最终仍以客户端中的实际参数为准。</p>
+<p>保存后确认入站已启用，检查 Xray 运行状态和日志，并在<strong>厂商安全组、VPS 系统防火墙</strong>中放行 <strong>TCP 443</strong>。只放行 UDP 443 不能满足本文的 WS 入站。</p>
+<p>VPS 终端可用下面这条只读命令检查监听情况：</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ss<span class="w"> </span>-lntp<span class="w"> </span><span class="s1">'( sport = :443 )'</span>
+</span></code></pre></div>
+<p>需要看到这个端口由预期的入站进程监听。没有监听先查入站日志；如果已经被网站、面板或其他节点使用，先处理端口冲突，不能让两个独立服务同时直接占用同一监听地址和端口。</p>
+<details class="tip">
+<summary>443 已有服务，能否使用 8443？</summary>
+<p>Cloudflare 也支持 HTTPS 端口 <code>8443</code>。可将<strong>入站端口、客户端端口、安全组和系统防火墙</strong>一起改为 TCP 8443，证书、域名和 WS 路径保持对应。本文不设置端口重写，因此两端端口需要一致。不要保留客户端 443、只把源站改成 8443。还应检查现有 Cloudflare 规则是否限制非标准端口。见<a href="https://developers.cloudflare.com/fundamentals/reference/network-ports/">官方端口列表</a>。</p>
+</details>
+<h2 id="cf-proxy">🛡️ 第五步核对代理</h2>
+<p>源站入站和证书准备完成后，再核对 Cloudflare：</p>
+<ol>
+<li><strong>DNS → Records</strong>：节点记录仍为 <strong>Proxied／已代理</strong>。</li>
+<li><strong>SSL/TLS → Overview／概述</strong>：本节点使用 <strong>Full (strict)／完全（严格）</strong>。</li>
+<li><strong>Network／网络 → WebSockets</strong>：确认已开启；菜单位置以当前控制台为准。</li>
+<li><strong>SSL/TLS → Edge Certificates</strong>：确认节点域名对应的边缘证书已生效。</li>
+</ol>
+<p>原文在 <strong>SSL/TLS → 概述</strong>中选择了 <strong>完全（严格）</strong>，对应下图红框中的选项。请在自己的源站证书和 TLS 入站准备好后，再核对这个模式：</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/source-12.webp" data-desc-position="bottom"><img alt="原文图12：Cloudflare的SSL TLS概述页面选择完全严格加密模式" src="../posts/2026-11-23-Cloudflare-CDN/images/source-12.webp"></a></p>
+<p><small>原文图12 · 加密模式选择“完全（严格）”；源站需使用匹配域名的有效证书。</small></p>
+<p>Full (strict) 会验证源站证书的有效期、域名匹配及签发机构。选 <strong>Flexible</strong> 会让 HTTPS 请求以明文 HTTP 回源，与本例的 TLS 入站不匹配；普通 Full 也不能替代严格的源站证书验证。<a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/">Full (strict) 官方说明</a></p>
+<p><strong>同一主域名下已有网站时，先核对修改范围。</strong> 全局 SSL/TLS 模式可能影响其他启用代理的域名；可通过 <strong>Rules → Configuration Rules／配置规则</strong>，以 <code>Hostname equals proxy.example.com</code> 为条件，仅为节点域名设置 SSL 为 Strict／Full (strict)。参见<a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/">官方加密模式说明</a>。</p>
+<p>不需要为这个节点照抄网页优化教程中的所有开关。旧教程里的 Auto Minify 及独立 Brotli 设置已被弃用，它们也不是 WS 中转的必要条件；不要为了找不到旧按钮而卡在这里。<a href="https://developers.cloudflare.com/fundamentals/api/reference/deprecations/">功能弃用记录</a></p>
+<h2 id="cf-client">📲 第六步配置客户端</h2>
+<p>从 3X-UI 导出这个入站的分享链接或二维码，导入 v2rayN，再编辑节点逐项核对。<strong>不要只更换旧 REALITY 节点的地址。</strong></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../posts/2026-11-23-Cloudflare-CDN/images/04-settings.svg" data-desc-position="bottom"><img alt="客户端与服务端参数对照：VLESS、WS、TLS、443、相同 UUID 和 WS 路径；地址、Host、SNI 均对应自己的节点域名" src="../posts/2026-11-23-Cloudflare-CDN/images/04-settings.svg"></a></p>
+<p><small>本站补充示意图：原文未提供 3X-UI／v2rayN 配置截图，这里使用参数对照，并非后台实拍。</small></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">v2rayN 中的项目</th>
+<th style="text-align: left;">应填写的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">协议</td>
+<td style="text-align: left;">VLESS</td>
+</tr>
+<tr>
+<td style="text-align: left;">地址／Address</td>
+<td style="text-align: left;"><strong>proxy.example.com</strong>，替换为自己的节点域名</td>
+</tr>
+<tr>
+<td style="text-align: left;">端口／Port</td>
+<td style="text-align: left;">443</td>
+</tr>
+<tr>
+<td style="text-align: left;">用户 ID／UUID</td>
+<td style="text-align: left;">与刚才创建的入站用户一致</td>
+</tr>
+<tr>
+<td style="text-align: left;">加密／Encryption</td>
+<td style="text-align: left;">none，按 VLESS 节点要求</td>
+</tr>
+<tr>
+<td style="text-align: left;">Flow／流控</td>
+<td style="text-align: left;">留空</td>
+</tr>
+<tr>
+<td style="text-align: left;">传输协议／Network</td>
+<td style="text-align: left;">ws／WebSocket</td>
+</tr>
+<tr>
+<td style="text-align: left;">伪装域名／Host</td>
+<td style="text-align: left;">proxy.example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">路径／Path</td>
+<td style="text-align: left;">/cf-ws-a7f3，与服务端完全一致</td>
+</tr>
+<tr>
+<td style="text-align: left;">传输层安全</td>
+<td style="text-align: left;">tls</td>
+</tr>
+<tr>
+<td style="text-align: left;">SNI／Server Name</td>
+<td style="text-align: left;">proxy.example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">ALPN（如填写）</td>
+<td style="text-align: left;">http/1.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">跳过证书验证／allowInsecure</td>
+<td style="text-align: left;"><strong>关闭／false</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>地址、Host、SNI 在本例中都用自己的同一个域名。</strong> Host 和 SNI 栏不带 <code>https://</code>、端口或路径。VLESS 的 <code>encryption=none</code> 是协议字段，不代表本文两段 TLS 没有加密。</p>
+<p>保存后选中这个节点，按客户端的常规方法启用代理，再访问需要测试的网站。首次配置先不使用优选 IP、域名前置或第三方中转域名，减少需要同时排查的变量。</p>
+<h2 id="cf-check">✅ 第七步检查效果</h2>
+<h3 id="_12">检查解析是否生效</h3>
+<p>在自己的电脑上运行：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nslookup proxy.example.com
+</span></code></pre></div>
+<p>换成自己的域名，观察结果。正常代理生效时，应解析到 Cloudflare 的入口地址，而不是直接返回填入的源站 IP。出现缓存时可换解析器或清理本机缓存后再查。</p>
+<p><strong>解析正确只说明入口解析正常，不等于节点已调通。</strong> 还要继续验证 TLS、WS 和实际访问。</p>
+<h3 id="_13">检查连接及实际用途</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">检查项</th>
+<th style="text-align: left;">怎么判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">客户端能否建立连接</td>
+<td style="text-align: left;">查看连接日志，确认没有 TLS、WS 或认证报错</td>
+</tr>
+<tr>
+<td style="text-align: left;">网站能否正常打开</td>
+<td style="text-align: left;">用该节点实际访问；只有延迟数字并不足以证明可用</td>
+</tr>
+<tr>
+<td style="text-align: left;">长连接是否稳定</td>
+<td style="text-align: left;">连续使用一段时间，观察是否反复断开或重连</td>
+</tr>
+<tr>
+<td style="text-align: left;">速度是否改善</td>
+<td style="text-align: left;">同设备、同网络、相近时段比较，测试时选流量消耗可控的任务</td>
+</tr>
+<tr>
+<td style="text-align: left;">出口是否符合预期</td>
+<td style="text-align: left;">本例正常应从 VPS 出口访问外网，不会自动变成 Cloudflare 或住宅出口</td>
+</tr>
+</tbody>
+</table>
+<p>直接用浏览器打开 <code>https://proxy.example.com/</code>，可能看到 400／404，因为本例的 Xray 入站不是普通网站，且 WS 使用特定路径和升级请求。<strong>浏览器没显示网页，不足以断定节点失败；浏览器能打开某个页面，也不足以证明节点认证成功。</strong></p>
+<p>Cloudflare 更新边缘服务或连接长时间空闲，都可能使 WS 断开；客户端应能自动重连，支持心跳的版本可按需设置。不要把“连过一次”当作永久稳定的证明。<a href="https://developers.cloudflare.com/network/websockets/">WebSocket 连接说明</a></p>
+<h2 id="cf-errors">🔎 连接失败怎么查</h2>
+<p>按 <strong>域名解析 → 入站监听／防火墙 → TLS → WS 参数 → 用户认证</strong> 的顺序检查。一次修改一项，再看日志中的变化。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">现象</th>
+<th style="text-align: left;">优先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">域名无法解析、NXDOMAIN／SERVFAIL</td>
+<td style="text-align: left;">域名是否激活、记录是否存在，Nameserver 和 DNSSEC 是否正确</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521/">521：源站拒绝连接</a></td>
+<td style="text-align: left;">入站是否启动、端口是否正确，防火墙是否拒绝 Cloudflare 回源</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/">522：连接源站超时</a></td>
+<td style="text-align: left;">DNS 中的源站 IP、路由、安全组及防火墙；本地访问不到与 Cloudflare 回源不到是两件事</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/">525：源站 TLS 握手失败</a></td>
+<td style="text-align: left;">源站端口是否真的启用 TLS、证书及私钥是否匹配并加载、TLS／ALPN 配置是否兼容</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/">526：源站证书无效</a></td>
+<td style="text-align: left;">源站证书是否过期、覆盖节点域名，是否为受支持的公共 CA 或 Origin CA 证书</td>
+</tr>
+<tr>
+<td style="text-align: left;">客户端提示证书不匹配、不受信任</td>
+<td style="text-align: left;">地址和 SNI 是否正确、边缘证书是否生效；是否误关小黄云后直连了 Origin CA 源站</td>
+</tr>
+<tr>
+<td style="text-align: left;">WS 握手失败、400／404、bad handshake</td>
+<td style="text-align: left;">两端是否都选 WS，Host、路径、端口是否一致，是否存在重定向或路径改写规则</td>
+</tr>
+<tr>
+<td style="text-align: left;">返回 403 或人机验证页面</td>
+<td style="text-align: left;">查看 Cloudflare 安全事件及该主机名命中的规则；客户端无法完成交互式挑战，不要直接关闭整个站点的安全防护</td>
+</tr>
+<tr>
+<td style="text-align: left;">WS 已建立但无法正常访问</td>
+<td style="text-align: left;">UUID、Flow、用户流量／到期限制，以及 Xray 路由和出站配置</td>
+</tr>
+<tr>
+<td style="text-align: left;">偶发断开、连接后无流量</td>
+<td style="text-align: left;">查看客户端与源站日志，核对超时、心跳及线路质量，不要只测 Ping</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_14">仍不通时保留哪些信息</h3>
+<p>保留<strong>发生时间、错误代码、客户端报错摘要、入站状态和 Cloudflare Ray ID（若有）</strong>，便于定位同一次请求。向别人求助时不要公开私钥、UUID、完整订阅或管理面板密码。</p>
+<p>已经确认连接正常后，可再考虑按 <a href="https://www.cloudflare.com/ips/">Cloudflare 官方 IP 范围</a>限制源站入站的访问来源；这是后续防护，不是首次配置的必做步骤。更改防火墙时保留 SSH／控制台管理入口，不能把自己锁在服务器外。</p>
+<h2 id="cf-references">📚 参考与延伸阅读</h2>
+<p><strong>原文操作截图（图01—15）：</strong> ifeng／HiFeng's Blog，<a href="https://www.hicairo.com/post/24">《V2ray 使用 Cloudflare 中转流量，拯救被墙的 IP》</a>，发布于 <strong>2022 年 10 月 7 日</strong>。原文声明使用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 许可</a>。引用的原图保留原水印、箭头和红框，未裁剪或修改；原图的使用与再传播遵循其原许可。</p>
+<p><strong>本站补充内容：</strong> 重新编排的操作讲解、当前设置说明、证书与 3X-UI／v2rayN 参数对照、排查表，以及正文中单独注明的三张示意图和独立封面。真实截图与补充示意图分别标注，便于按图操作和核对版本差异。</p>
+<p>主要技术资料已在各步骤就近链接，包括 Cloudflare 的 DNS 接入、代理状态、证书与 WebSocket 文档，以及 Xray／3X-UI 的配置说明。资料核对日期：<strong>2026 年 11 月 23 日</strong>。不同地区与线路的效果可能不同，配置后请按本文清单验证实际连通性。</p>
+<ul>
+<li><a href="../../blog/2026/10/16/uszhibo/">3X-UI 安装与基础配置视频文档</a></li>
+<li><a href="../../blog/2026/11/01/IP_Ban_Fix/">VPS 无法连接时的其他应急方案</a></li>
+<li><a href="../../recommend/1-vps/">VPS 配置与平台推荐</a></li>
+</ul>
+  </div>
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://t.me/kejixiaov" target="_blank" rel="noopener" title="Telegram 咨询与联系" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/wg-live.js"></script>
+      
+        <script src="../../javascripts/blog-page-size.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
