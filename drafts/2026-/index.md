@@ -1,13 +1,13 @@
 ---
-date: 2026-01-02
+date: 2026-12-01  
 categories:
   - 视频教程
-slug: wovia
+slug: reck-web
 tags:
-  - 虚拟U卡
+  - 跨境网络
 ---
 
-# 💳 ***
+# 🛢️ 极致低成本自建跨境网络｜月均不到$2.5｜VPS自建节点｜静态住宅IP｜链式代理｜3X-UI教程｜RackNerd VPS｜Webshare住宅IP
 
 ![封面图](images/fm.png){ .hide-in-post width="300" align="left" style="border-radius: 8px; margin-right: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 10px;" }
 

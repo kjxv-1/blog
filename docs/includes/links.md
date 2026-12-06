@@ -8,6 +8,8 @@
 [panstar]: https://panstar.ai/register?aff=DCAD1VCH
 [lisa]: https://lisahost.com/aff.php?aff=10639
 [nodemach]: https://www.nodemach.com/welcome?vcd=9467e966
+[racknerd]: https://my.racknerd.com/aff.php?aff=20372
+[hostinger]: https://www.hostg.xyz/aff_c?offer_id=815&aff_id=251267 "10%优惠码：TECHV"
 
 
 [================= 💳 跨境虚拟银行卡 =================]: #
@@ -20,7 +22,7 @@
 [================= 🏠 静态住宅 IP =================]: #
 [静态代理推荐表]: /recommend/3-isp/ 
 [nodemach]: https://www.nodemach.com/welcome?vcd=9467e966
-[webshare]: https://www.webshare.io/?referral_code=apnsjeua21if
+[webshare]: https://www.webshare.io/?referral_code=apnsjeua21if "85折优惠码：TECHV15"
 [miyaip]: https://www.miyaip.com/?invitecode=1049297 "优惠码(8.8折）：V88D"
 [985Proxy]: https://l1.985proxy.com/?TN1AZJ "优惠码:XIAOV007"
 [talor]: https://dashboard.talordata.com/reg?inviter_code=xiaov001 "优惠码:xiaov001"
