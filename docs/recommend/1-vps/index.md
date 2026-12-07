@@ -206,6 +206,7 @@ hide:
 | **VMiss** | 1核1GB<br>200Mbps带宽<br>400GB流量/月 | CMIN2<br>适合移动用户 | 美国洛杉矶 | 5加元/月 | [官网／注册入口](https://app.vmiss.com/aff.php?aff=3992)<br><small>按推荐配置选购</small> | 优惠码：`10%OFF`<br>左侧选“美国－洛杉矶－CMIN2”<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Vmiss/index.md) |
 | **VMiss** | 1核1GB<br>200Mbps带宽<br>500GB流量/月 | 9929<br>适合联通用户 | 美国洛杉矶 | 5加元/月 | [官网／注册入口](https://app.vmiss.com/aff.php?aff=3992)<br><small>按推荐配置选购</small> | 优惠码：`10%OFF`<br>左侧选“美国－洛杉矶－9929”<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Vmiss/index.md) |
 | **VMiss** | 1核1GB<br>200Mbps带宽<br>500GB流量/月 | 国际带宽<br>BGP三网融合 | 香港／日本东京 | 5加元/月 | [官网／注册入口](https://app.vmiss.com/aff.php?aff=3992)<br><small>按推荐配置选购</small> | 优惠码：`10%OFF`<br>左侧选“中国－香港－BGP”或“日本－东京－BGP”<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Vmiss/index.md) |
+| **RackNerd**| 1核1GB<br>1Gbps带宽<br><strong class="vps-highlight">3TB流量/月</strong> | 普通线路 | 多个地点 | <strong class="vps-highlight">21.99美元/年</strong> | [官网／注册入口](https://my.racknerd.com/aff.php?aff=20372) | **适合初次练手<BR>搭建备用应急节点** |
 
 ### 🏆 350元/月以上 · 指定地区精品线路
 
