@@ -9,7 +9,7 @@
 [lisa]: https://lisahost.com/aff.php?aff=10639
 [nodemach]: https://www.nodemach.com/welcome?vcd=9467e966
 [racknerd]: https://my.racknerd.com/aff.php?aff=20372
-[hostinger]: https://www.hostg.xyz/aff_c?offer_id=815&aff_id=251267 "10%优惠码：TECHV"
+[hostinger]: https://hostinger.com/TECHV?utm_source=chatgpt.com "10%优惠码：TECHV"
 
 
 [================= 💳 跨境虚拟银行卡 =================]: #
