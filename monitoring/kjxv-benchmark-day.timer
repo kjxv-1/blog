@@ -1,0 +1,11 @@
+[Unit]
+Description=KJXV daytime reference benchmark
+
+[Timer]
+OnCalendar=*-*-* 14:10:00 Asia/Shanghai
+RandomizedDelaySec=15min
+Persistent=false
+Unit=kjxv-benchmark@day.service
+
+[Install]
+WantedBy=timers.target

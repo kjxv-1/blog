@@ -1,0 +1,31 @@
+[Unit]
+Description=KJXV VPS read-only metrics collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kjxv-monitor
+Group=kjxv-monitor
+ExecStart=/usr/bin/python3 /opt/kjxv-monitor/agent.py
+Restart=on-failure
+RestartSec=30
+StateDirectory=kjxv-monitor
+StateDirectoryMode=0750
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=96M
+CPUQuota=10%
+TasksMax=16
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

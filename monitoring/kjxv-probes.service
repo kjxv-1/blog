@@ -1,0 +1,28 @@
+[Unit]
+Description=KJXV three-carrier and Cloudflare ICMP probes
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=kjxv-monitor
+Group=kjxv-monitor
+ExecStart=/usr/bin/python3 /opt/kjxv-monitor/probes.py
+TimeoutStartSec=15
+StateDirectory=kjxv-monitor
+StateDirectoryMode=0750
+UMask=0077
+NoNewPrivileges=true
+# Only this short-lived probe process can open ICMP raw sockets.
+CapabilityBoundingSet=CAP_NET_RAW
+AmbientCapabilities=CAP_NET_RAW
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=64M
+TasksMax=24
+Nice=10

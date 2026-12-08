@@ -67,7 +67,6 @@ hide:
 | **Webshare** | Static Residential／ISP 代理；按共享级别、IP 数量与流量选择，Private 与 Dedicated 的独享程度不同。 | 本站历史实测以美国、英国为主；其他地区需单独测试，不代表平台仅提供这两个国家。 | 数量、流量额度和付款周期影响总价；截图旧价不作为当前售价。 | 本页未列专属优惠码 | [官网／注册入口](https://www.webshare.io/?referral_code=apnsjeua21if) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Webshare/index.md) |
 | **MIYAIP** | 静态住宅代理备选；本站已有购买与客户端配置演示。 | 是否可直连、可选国家及接入线路，按具体产品确认。 | 带宽、流量和付款周期以下单页为准。 | 优惠码：`V88D`<br><small>优惠以结算页为准</small> | [官网／注册入口](https://www.miyaip.com/?invitecode=1049297) |  |
 | **985 Proxy** | 常规住宅／ISP 代理备选，按目标地区和使用需求比较。 | 下单前确认 IP 类型、地区与共享方式。 | 带宽与流量限制先向客服确认。 | 优惠码：`XIAOV007` | [官网／注册入口](https://l1.985proxy.com/?TN1AZJ) |  |
-| **Talor** | 住宅代理备选，注册时填写邀请码。 | 具体产品类型、地区与独享规则以页面说明为准。 | 带宽和计费方式先向客服确认。 | 邀请码：`xiaov001` | [官网／注册入口](https://dashboard.talordata.com/reg?inviter_code=xiaov001) |  |
 | **Kookeey** | 静态／动态代理平台，按固定出口或轮换需求选择产品。 | 地区覆盖与线路以当前产品列表为准。 | 静态与动态产品分别核对带宽、流量和计费方式。 | 本页未列专属优惠码 | [官网／注册入口](https://www.kookeey.com/?aff=86916142) |  |
 
 **KiloProxy 选型补充：** 静态 ISP 按 IP 和使用周期购买，不按 GB 扣流量；动态住宅按 GB 计费，可轮换或使用短时粘性会话。官网另售静态数据中心代理，选购时请核对产品类型。<strong class="isp-highlight">不限流量不等于不限带宽。</strong>

@@ -1,0 +1,11 @@
+[Unit]
+Description=KJXV evening reference benchmark
+
+[Timer]
+OnCalendar=*-*-* 21:10:00 Asia/Shanghai
+RandomizedDelaySec=15min
+Persistent=false
+Unit=kjxv-benchmark@peak.service
+
+[Install]
+WantedBy=timers.target
