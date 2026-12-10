@@ -22,17 +22,26 @@ hide:
   .isp-recommend-page code { background: var(--site-page); color: var(--site-ink); }
   .isp-recommend-page .isp-highlight code { color: inherit; }
   .isp-recommend-page .md-typeset__table { display: block; width: 100%; }
-  .isp-recommend-page table:not([class]) { display: table; width: 100%; min-width: 1060px; table-layout: fixed; border-color: var(--site-line); background: var(--site-paper); color: var(--site-ink); font-size: .67rem; line-height: 1.75; }
+  .isp-recommend-page table:not([class]),
+  .isp-recommend-page .isp-proxy-wrap table { display: table; width: 100%; min-width: 1060px; table-layout: fixed; border-color: var(--site-line); background: var(--site-paper); color: var(--site-ink); font-size: .67rem; line-height: 1.75; }
   .isp-recommend-page table:not([class]) th,
-  .isp-recommend-page table:not([class]) td { min-width: 0; padding: .65rem .55rem; vertical-align: top; overflow-wrap: anywhere; }
+  .isp-recommend-page table:not([class]) td,
+  .isp-recommend-page .isp-proxy-wrap th,
+  .isp-recommend-page .isp-proxy-wrap td { min-width: 0; padding: .65rem .55rem; vertical-align: top; overflow-wrap: anywhere; }
   .isp-recommend-page table th { background: var(--site-page); color: var(--site-ink); }
-  .isp-recommend-page table th:nth-child(1) { width: 14%; }
-  .isp-recommend-page table th:nth-child(2) { width: 21%; }
-  .isp-recommend-page table th:nth-child(3) { width: 15%; }
-  .isp-recommend-page table th:nth-child(4) { width: 15%; }
-  .isp-recommend-page table th:nth-child(5) { width: 12%; }
-  .isp-recommend-page table th:nth-child(6) { width: 11%; }
-  .isp-recommend-page table th:nth-child(7) { width: 12%; }
+  .isp-recommend-page table:not([class]) th:nth-child(1) { width: 14%; }
+  .isp-recommend-page table:not([class]) th:nth-child(2) { width: 21%; }
+  .isp-recommend-page table:not([class]) th:nth-child(3) { width: 15%; }
+  .isp-recommend-page table:not([class]) th:nth-child(4) { width: 15%; }
+  .isp-recommend-page table:not([class]) th:nth-child(5) { width: 12%; }
+  .isp-recommend-page table:not([class]) th:nth-child(6) { width: 11%; }
+  .isp-recommend-page table:not([class]) th:nth-child(7) { width: 12%; }
+  .isp-recommend-page .isp-proxy-wrap table { min-width: 880px; }
+  .isp-recommend-page .isp-proxy-wrap table th:nth-child(1) { width: 14%; }
+  .isp-recommend-page .isp-proxy-wrap table th:nth-child(2) { width: 46%; }
+  .isp-recommend-page .isp-proxy-wrap table th:nth-child(3) { width: 14%; }
+  .isp-recommend-page .isp-proxy-wrap table th:nth-child(4) { width: 13%; }
+  .isp-recommend-page .isp-proxy-wrap table th:nth-child(5) { width: 13%; }
   .isp-recommend-page table td:first-child strong { white-space: nowrap; }
   .isp-recommend-page table small { color: var(--site-muted); font-size: .62rem; }
   .isp-recommend-page .isp-video-links a { display: inline-flex !important; align-items: center; gap: .25rem !important; margin: .2rem .4rem .2rem 0 !important; padding: .25rem .6rem !important; border: 1px solid var(--site-line) !important; border-radius: 2rem !important; background: var(--site-paper) !important; color: var(--md-typeset-a-color) !important; font-size: .7rem !important; line-height: 1.5; }
@@ -56,22 +65,22 @@ hide:
 
 ## 🏠 住宅代理平台简介 { #isp-platforms }
 
-<p class="isp-section-note">已有截图的平台已整理为独立教程；其余教程栏暂时留空。KiloProxy 信息核对日期：2026 年 11 月 9 日；原有平台介绍沿用本站资料，地区、带宽、价格和优惠请以下单页面为准。</p>
+<p class="isp-section-note">已有截图的平台已整理为独立教程；其余教程栏留空。带宽、流量、价格和优惠以下单页为准。</p>
 
 <!-- 维护约定：非具体商品入口统一为“官网／注册入口”；已有教程统一为“购买与首次使用教程”；无截图、未制作的教程留空，不建立占位文章。 -->
 
-| 平台名称 | 产品与简介 | 地区与使用特点 | 带宽与计费 | 优惠码及优惠 | 购买入口 | 购买与首次使用教程 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **KiloProxy** | 静态 ISP 分原生、广播线路；官网标注独享固定 IP，支持 HTTP／SOCKS5。另有按流量计费的动态住宅产品。 | 长期固定出口可比较静态 ISP；需自备可用的境外网络环境，地区以购买页为准。 | 静态 ISP <strong class="isp-highlight">6.99美元／条／月起</strong><br><strong class="isp-highlight">不限流量</strong>，带宽依地区、线路与套餐。 | 优惠码：<strong class="isp-highlight"><code>KJXVVIP9</code>（9折）</strong><br><small>适用范围与叠加规则以结算页为准</small> | [官网／注册入口](https://www.kiloproxy.com/?inviteCode=WCDDF3EG) |  |
-| **NodeMach**<br>原 VIRCS | 美国 AT&T 住宅接入产品；已有截图可对照成品代理、专线隧道与住宅 VPS 的区别。 | 以美国住宅出口为主；截图中的检测结果仅代表当时样本。 | 代理与隧道套餐的带宽、流量不同；历史配置见教程，现价以官网为准。 | 邀请注册优惠以页面为准 | [官网／注册入口](https://www.nodemach.com/welcome?vcd=9467e966) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Nodemach-ISP/index.md) |
-| **Webshare** | Static Residential／ISP 代理；按共享级别、IP 数量与流量选择，Private 与 Dedicated 的独享程度不同。 | 本站历史实测以美国、英国为主；其他地区需单独测试，不代表平台仅提供这两个国家。 | 数量、流量额度和付款周期影响总价；截图旧价不作为当前售价。 | 本页未列专属优惠码 | [官网／注册入口](https://www.webshare.io/?referral_code=apnsjeua21if) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Webshare/index.md) |
-| **MIYAIP** | 静态住宅代理备选；本站已有购买与客户端配置演示。 | 是否可直连、可选国家及接入线路，按具体产品确认。 | 带宽、流量和付款周期以下单页为准。 | 优惠码：`V88D`<br><small>优惠以结算页为准</small> | [官网／注册入口](https://www.miyaip.com/?invitecode=1049297) |  |
-| **985 Proxy** | 常规住宅／ISP 代理备选，按目标地区和使用需求比较。 | 下单前确认 IP 类型、地区与共享方式。 | 带宽与流量限制先向客服确认。 | 优惠码：`XIAOV007` | [官网／注册入口](https://l1.985proxy.com/?TN1AZJ) |  |
-| **Kookeey** | 静态／动态代理平台，按固定出口或轮换需求选择产品。 | 地区覆盖与线路以当前产品列表为准。 | 静态与动态产品分别核对带宽、流量和计费方式。 | 本页未列专属优惠码 | [官网／注册入口](https://www.kookeey.com/?aff=86916142) |  |
+<div class="isp-proxy-wrap" markdown="1">
 
-**KiloProxy 选型补充：** 静态 ISP 按 IP 和使用周期购买，不按 GB 扣流量；动态住宅按 GB 计费，可轮换或使用短时粘性会话。官网另售静态数据中心代理，选购时请核对产品类型。<strong class="isp-highlight">不限流量不等于不限带宽。</strong>
+| 平台名称 | 产品介绍 | 优惠码及优惠 | 购买入口 | 购买与首次使用教程 |
+| :--- | :--- | :--- | :--- | :--- |
+| **NodeMach**<br>原 VIRCS | 美国 AT&T 真实家庭宽带。<br>高速代理：独享 50Mbps 起，<strong class="isp-highlight">不限流量</strong>，34.98美元/月起<br>专线隧道：独享 300Mbps，流量包 100GB 起，59.98美元/月起 | 邀请注册优惠以页面为准 | [官网／注册入口](https://www.nodemach.com/welcome?vcd=9467e966) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Nodemach-ISP/index.md) |
+| **KiloProxy** | 有美国 AT&T，也有其他几家本地宽带运营商的 IP。<br>静态 ISP 独享，<strong class="isp-highlight">不限流量</strong>，带宽按地区和线路<br><strong class="isp-highlight">6.99美元／条／月起</strong>。大陆不能直连 | 优惠码：<strong class="isp-highlight"><code>KJXVVIP9</code>（9折）</strong><br><small>适用范围以结算页为准</small> | [官网／注册入口](https://www.kiloproxy.com/?inviteCode=WCDDF3EG) |  |
+| **Webshare** | 便宜。普通套餐年付 <strong class="isp-highlight">13.86美元/年</strong>（1 个 IP、250GB）<br>带宽大，理论上不封顶；本站实测中转给力时能到 500Mbps 以上。更高档可开到不限流量，官网端口最高约 1Gbps | 本页未列专属优惠码 | [官网／注册入口](https://www.webshare.io/?referral_code=apnsjeua21if) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Webshare/index.md) |
+| **MIYAIP** | 静态住宅，<strong class="isp-highlight">中转已经配好</strong>，买完导入就能用，不用自己再搭中转。<br>4美元/IP 起 | 优惠码：`V88D`<br><small>8.8折，以结算页为准</small> | [官网／注册入口](https://www.miyaip.com/?invitecode=1049297) |  |
+| **985 Proxy** | 运营商原生静态 ISP，适合长期固定出口；也有动态住宅，可以轮换 IP。 | 优惠码：`XIAOV007` | [官网／注册入口](https://l1.985proxy.com/?TN1AZJ) |  |
+| **Kookeey** | 静态、动态、移动代理都有。<br>动态住宅约 10元/GB 起，移动代理走真实 4G／5G。 | 本页未列专属优惠码 | [官网／注册入口](https://www.kookeey.com/?aff=86916142) |  |
 
-<p class="isp-section-note">KiloProxy 资料来源：<a href="https://www.kiloproxy.com/static-isp-proxy">官方静态 ISP 说明</a>、<a href="https://www.kiloproxy.com/dynamic-residential-proxy">官方动态住宅说明</a>。上述产品特征为官方说明，本页未将其标注为本站实测结论。</p>
+</div>
 
 ## 🖥️ 住宅 VPS 厂商简介 { #isp-vps }
 
