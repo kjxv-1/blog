@@ -1,6 +1,7 @@
 /** KJXV public data adapter. Contains no SSH or proxy credentials. */
 import type { Server, SiteConfig } from '@/types/cfsm'
 import {ROUTE_AUDITS,verifiedRouteLabel,type RouteAudits} from './routeAudit'
+import {lineCategory} from './lineCategory'
 export type ProbeKey='ct'|'cu'|'cm'|'bd'
 export interface PilotProbe {
   status:'ok'|'timeout'|'error';rtt_ms:number|null;loss_percent:number|null;
@@ -14,6 +15,7 @@ export interface ProbeHistoryPoint {
 export interface ReferenceSample {
   id:string; operator:'ct'|'cu'|'cm'; city:string; target:string; measured_at:number;
   period:'day'|'peak'|'manual'; status:string; download_mbps:number|null; upload_mbps:number|null; note:string;
+  download_samples?:number; upload_samples?:number;
 }
 export interface PilotNode {
   id:string; name:string; provider:string; region:string; bandwidth_mbps:number;
@@ -60,7 +62,7 @@ export function probeFields(probes:PilotProbes|undefined,at=Date.now()/1000):Par
 export function asServer(node:PilotNode,index=0):Server {
   const audits=ROUTE_AUDITS[node.id]||{}
   return {
-    ...metricFields(node.metrics),id:node.id,name:node.name,server_group:node.provider,
+    ...metricFields(node.metrics),id:node.id,name:node.name,server_group:lineCategory(node.advertised_route),
     tags:`带宽：${node.bandwidth_mbps>=1000?node.bandwidth_mbps/1000+' Gbps':node.bandwidth_mbps+' Mbps'}`,
     price:'',billing_cycle:'',auto_renewal:'0',currency:'CNY',expire_date:'',traffic_limit:'',traffic_calc_type:'total',reset_day:1,
     report_interval:60,is_hidden:'0',sort_order:index,...probeFields(node.probes),

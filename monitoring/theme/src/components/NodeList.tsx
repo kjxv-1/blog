@@ -12,6 +12,7 @@ import { countryName } from "@/lib/countries"
 import type { Rates } from "@/lib/cost"
 import { NO_FILTERS, STATUSES, type Filters, type Status } from "@/lib/filter"
 import { t } from "@/lib/i18n"
+import { LINE_CATEGORIES } from "@/lib/lineCategory"
 import { cn } from "@/lib/utils"
 
 const WIDE = matchMedia("(min-width: 1280px)")
@@ -55,6 +56,12 @@ export function NodeList({ nodes, groups, ungrouped, group, shown, counts, filte
   ]
   const priced = price && nodes.some((n) => n.price > 0)
   const remarks = shown.some((n) => n.public_remark)
+  const categoryRows = showGroups && group === null && groups.some(g => (LINE_CATEGORIES as readonly string[]).includes(g))
+  const rows = categoryRows
+    ? [...groups, ...(ungrouped ? [''] : [])].map(key => ({
+        key, label: key || t('未分组'), nodes: shown.filter(n => (n.group || '') === key),
+      })).filter(row => row.nodes.length > 0)
+    : [{key: 'all', label: '', nodes: shown}]
   const wide = useWide()
   const { emptyMode } = useContext(PingConfig)
   const regionNodeBase = filters.region
@@ -71,7 +78,7 @@ export function NodeList({ nodes, groups, ungrouped, group, shown, counts, filte
           </span>
         </h2>
         {showGroups && groups.length > 0 && (
-          <div role="group" aria-label={t("分组")} className="flex max-w-full min-w-0 gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 p-0.5">
+          <div role="group" aria-label="线路类型" className="flex max-w-full min-w-0 gap-0.5 overflow-x-auto rounded-lg bg-secondary/70 p-0.5">
             {tabs.map(([value, label, count]) => (
               <button
                 key={value === null ? "*" : `=${value}`}
@@ -156,16 +163,24 @@ export function NodeList({ nodes, groups, ungrouped, group, shown, counts, filte
           <NodeTable nodes={shown} price={priced} ping={ping} rates={rates} primary={primary} onOpen={onOpen} />
         </div>
       ) : (
-        <div
-          className={cn(
-            "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
-            emptyMode === "compact" ? "items-start" : "items-stretch",
-          )}
-          onPointerEnter={onPrefetch}
-          onFocus={onPrefetch}
-        >
-          {shown.map((n) => (
-            <NodeCard key={n.id} node={n} price={priced} remarks={remarks} rates={rates} primary={primary} onOpen={onOpen} />
+        <div className="space-y-6" onPointerEnter={onPrefetch} onFocus={onPrefetch}>
+          {rows.map(row => (
+            <section key={row.key} data-line-category={row.label || undefined} aria-label={row.label || undefined}>
+              {row.label && (
+                <div className="mb-3 flex items-baseline gap-2">
+                  <h3 className="text-sm font-medium">{row.label}</h3>
+                  <span className="tnum text-xs text-muted-foreground">{row.nodes.length}</span>
+                </div>
+              )}
+              <div className={cn(
+                "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+                emptyMode === "compact" ? "items-start" : "items-stretch",
+              )}>
+                {row.nodes.map(n => (
+                  <NodeCard key={n.id} node={n} price={priced} remarks={remarks} rates={rates} primary={primary} onOpen={onOpen} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       )}

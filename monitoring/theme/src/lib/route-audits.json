@@ -365,5 +365,226 @@
       ],
       "note": "ICMP 与 TCP 均观测到连续移动国际 AS58807 跳点，随后进入国内移动 AS9808；据此标注 CMIN2。该命名与中国移动国际 IP Transit/DIA 产品资料中的 CMIN2（AS58807）一致。"
     }
+  },
+  "panstar-hk": {
+    "ct": {
+      "status": "confirmed",
+      "label": "163",
+      "direction": "return",
+      "measured_at": 1796884098,
+      "target": "202.96.209.133",
+      "city": "上海",
+      "protocols": [
+        "ICMP",
+        "TCP/53"
+      ],
+      "observed_asns": [
+        "AS4134",
+        "AS4812"
+      ],
+      "evidence": [
+        "183.91.43.42（两种协议，AS4134，香港）",
+        "202.97.35.85（ICMP，AS4134，上海）",
+        "202.97.85.50（TCP，AS4134，上海）"
+      ],
+      "note": "两种协议均观测到电信香港 AS4134 进入国内 163 骨干，ICMP 到达上海电信目标。本次未观测到 CN2；套餐分类按提供信息保留，不能由此认定精品等级。"
+    },
+    "cu": {
+      "status": "confirmed",
+      "label": "4837",
+      "direction": "return",
+      "measured_at": 1796884110,
+      "target": "202.106.50.1",
+      "city": "北京",
+      "protocols": [
+        "ICMP",
+        "TCP/53"
+      ],
+      "observed_asns": [
+        "AS10099",
+        "AS4837",
+        "AS4808"
+      ],
+      "evidence": [
+        "202.77.23.29（ICMP，AS10099，香港）",
+        "219.158.6.185（ICMP，AS4837，上海）",
+        "219.158.111.221（TCP，AS4837，上海）",
+        "219.158.16.89（TCP，AS4837，北京）"
+      ],
+      "note": "ICMP 观测到香港 AS10099 进入国内 AS4837 并到达北京联通目标，TCP 也出现连续 AS4837 骨干跳点。本次未观测到 9929。"
+    },
+    "cm": {
+      "status": "confirmed",
+      "label": "CMI",
+      "direction": "return",
+      "measured_at": 1796884124,
+      "target": "211.136.112.200",
+      "city": "上海",
+      "protocols": [
+        "ICMP",
+        "TCP/53"
+      ],
+      "observed_asns": [
+        "AS58453",
+        "AS9808",
+        "AS24400"
+      ],
+      "evidence": [
+        "223.120.3.202（ICMP，AS58453，香港）",
+        "221.183.89.69（ICMP，AS9808）",
+        "221.183.89.178（TCP，AS9808）",
+        "211.136.112.252（两种协议，AS24400）"
+      ],
+      "note": "ICMP 显示移动国际 CMI（AS58453）进入国内移动 AS9808 并到达上海目标，TCP 的可见国内段一致，但国际跳点未回应。本次未观测到 CMIN2（AS58807）。"
+    }
+  },
+  "vmiss-hk": {
+    "ct": {
+      "status": "confirmed",
+      "label": "4837 跨网",
+      "direction": "return",
+      "measured_at": 1796884103,
+      "target": "202.96.209.133",
+      "city": "上海",
+      "protocols": [
+        "ICMP",
+        "TCP/53"
+      ],
+      "observed_asns": [
+        "AS10099",
+        "AS4837",
+        "AS4812"
+      ],
+      "evidence": [
+        "43.252.86.205（两种协议，AS10099，香港）",
+        "219.158.3.161（ICMP，AS4837，广州）",
+        "219.158.4.101（TCP，AS4837，广州）",
+        "61.152.1.166（ICMP，AS4812，上海）"
+      ],
+      "note": "两种协议均观测到联通国际 AS10099 进入国内 AS4837；ICMP 随后跨入上海电信网络并抵达目标，TCP 在后段停止回应。此处表示面向电信目标的联通 4837 回程跨网。"
+    },
+    "cu": {
+      "status": "confirmed",
+      "label": "4837",
+      "direction": "return",
+      "measured_at": 1796884114,
+      "target": "202.106.50.1",
+      "city": "北京",
+      "protocols": [
+        "ICMP",
+        "TCP/53"
+      ],
+      "observed_asns": [
+        "AS10099",
+        "AS4837",
+        "AS4808"
+      ],
+      "evidence": [
+        "162.245.124.169（ICMP，AS10099，香港）",
+        "202.77.22.45（TCP，AS10099，香港）",
+        "219.158.113.126（ICMP，AS4837，上海）",
+        "219.158.115.125（TCP，AS4837，上海）",
+        "219.158.30.93（TCP，AS4837，北京）"
+      ],
+      "note": "两种协议均观测到 AS10099 → AS4837 → 北京联通接入网络，ICMP 和 TCP 均抵达目标。本次未观测到 9929。"
+    },
+    "cm": {
+      "status": "confirmed",
+      "label": "CMI",
+      "direction": "return",
+      "measured_at": 1796884132,
+      "target": "211.136.112.200",
+      "city": "上海",
+      "protocols": [
+        "ICMP",
+        "TCP/53"
+      ],
+      "observed_asns": [
+        "AS58453",
+        "AS9808"
+      ],
+      "evidence": [
+        "223.119.19.253（两种协议，AS58453，香港）",
+        "223.120.22.114（ICMP，AS58453，上海）",
+        "223.120.3.89（TCP，AS58453，香港）",
+        "221.183.89.182（两种协议，AS9808，上海）"
+      ],
+      "note": "两种协议均观测到移动国际 CMI（AS58453）进入国内移动 AS9808；后段未回应，未抵达最终上海测试地址。仅确认可见回程骨干，不据此承诺端到端连通性或 CMIN2 等级。"
+    }
+  },
+  "racknerd-us": {
+    "ct": {
+      "status": "confirmed",
+      "label": "163",
+      "direction": "return",
+      "measured_at": 1796884986,
+      "target": "202.96.209.133",
+      "city": "上海",
+      "protocols": [
+        "ICMP",
+        "TCP/53"
+      ],
+      "observed_asns": [
+        "AS174",
+        "AS4134",
+        "AS4812"
+      ],
+      "evidence": [
+        "154.54.169.38（两种协议，AS174，美国）",
+        "38.104.138.106（两种协议，AS174，美国）",
+        "202.97.6.1（两种协议，AS4134，上海）",
+        "202.97.62.101（ICMP，AS4134，上海）"
+      ],
+      "note": "两种协议均观测到美国 Cogent（AS174）转入中国电信 163（AS4134），ICMP 抵达上海电信目标；TCP 在进入电信骨干后停止回应。本次未观测到 CN2。"
+    },
+    "cu": {
+      "status": "confirmed",
+      "label": "4837",
+      "direction": "return",
+      "measured_at": 1796884993,
+      "target": "202.106.50.1",
+      "city": "北京",
+      "protocols": [
+        "ICMP",
+        "TCP/53"
+      ],
+      "observed_asns": [
+        "AS174",
+        "AS4837",
+        "AS4808"
+      ],
+      "evidence": [
+        "154.54.7.22（两种协议，AS174，美国）",
+        "219.158.98.9（ICMP，AS4837，北京）",
+        "219.158.3.29（TCP，AS4837，北京）",
+        "219.158.5.145（TCP，AS4837，北京）"
+      ],
+      "note": "两种协议均观测到美国 Cogent（AS174）进入联通 AS4837 并抵达北京联通目标。本次未观测到 9929；标签仅对应本次固定目标的回程。"
+    },
+    "cm": {
+      "status": "confirmed",
+      "label": "CMI",
+      "direction": "return",
+      "measured_at": 1796885006,
+      "target": "211.136.112.200",
+      "city": "上海",
+      "protocols": [
+        "ICMP",
+        "TCP/53"
+      ],
+      "observed_asns": [
+        "AS174",
+        "AS58453",
+        "AS9808",
+        "AS24400"
+      ],
+      "evidence": [
+        "38.88.224.162（两种协议，AS174，美国）",
+        "223.120.6.69（两种协议，AS58453，美国）",
+        "221.183.89.69（ICMP，AS9808，上海）",
+        "221.183.89.170（TCP，AS9808，上海）"
+      ],
+      "note": "两种协议均观测到 Cogent 转入移动国际 CMI（AS58453），随后进入国内移动 AS9808；ICMP 到达上海目标，TCP 后段未回应。本次未观测到 CMIN2（AS58807）。"
+    }
   }
 }

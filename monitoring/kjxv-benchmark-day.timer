@@ -1,8 +1,8 @@
 [Unit]
-Description=KJXV daytime reference benchmark
+Description=KJXV weekly Sunday daytime reference benchmark
 
 [Timer]
-OnCalendar=*-*-* 14:10:00 Asia/Shanghai
+OnCalendar=Sun *-*-* 14:10:00 Asia/Shanghai
 RandomizedDelaySec=15min
 Persistent=false
 Unit=kjxv-benchmark@day.service

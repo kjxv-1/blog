@@ -47,6 +47,33 @@ class BudgetTests(unittest.TestCase):
             benchmark.approved_targets({'speed_enabled': True, 'targets': [target]})
 
 
+class SummaryTests(unittest.TestCase):
+    @staticmethod
+    def samples(rx, tx, short=False):
+        return [dict(rx=dict(mbps=r, short=short), tx=dict(mbps=t, short=short)) for r, t in zip(rx, tx)]
+
+    def test_three_samples_use_the_median_instead_of_an_outlier_or_average(self):
+        result = benchmark.summarize_samples(self.samples([10, 900, 12], [50, 52, 1]))
+        self.assertEqual(result['vps_rx_mbps'], 12)
+        self.assertEqual(result['vps_tx_mbps'], 50)
+        self.assertEqual(result['status'], 'ok')
+
+    def test_missing_one_direction_sample_does_not_publish_a_two_sample_median(self):
+        result = benchmark.summarize_samples(self.samples([10, None, 12], [50, 52, 49]))
+        self.assertEqual((result['rx_samples'], result['tx_samples']), (2, 3))
+        self.assertEqual(result['status'], 'failed')
+        self.assertIsNone(result['vps_rx_mbps'])
+        self.assertIsNone(result['vps_tx_mbps'])
+
+    def test_three_short_measurements_are_labeled_and_budget_stop_has_no_partial_speed(self):
+        samples = self.samples([10, 11, 12], [50, 51, 52], short=True)
+        self.assertEqual(benchmark.summarize_samples(samples)['status'], 'short_sample')
+        result = benchmark.summarize_samples(samples, exhausted=True)
+        self.assertEqual(result['status'], 'budget_exhausted')
+        self.assertIsNone(result['vps_rx_mbps'])
+        self.assertIsNone(result['vps_tx_mbps'])
+
+
 class MeasurementTests(unittest.TestCase):
     class Socket:
         def settimeout(self, timeout):

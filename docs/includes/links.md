@@ -46,6 +46,7 @@
 [闪电狐]: https://sdfox.cc/#/register?code=ZsCocJk3
 [极速Cloud]: https://kjxv.jsjc456789.com
 [极速Cloud-备用]: https://191.101.132.80/#/register?code=wQS0FQAp
+[Roxi]: https://www.roxi123.us/kejixiaov
 
 
 [================= 🛒 账号购买平台 =================]: #

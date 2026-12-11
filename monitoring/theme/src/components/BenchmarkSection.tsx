@@ -16,19 +16,23 @@ function Reading({sample}:{sample:ReferenceSample|undefined}) {
       <div className="tnum whitespace-nowrap text-muted-foreground">↑ {speed(sample.upload_mbps)}</div>
       {sample.status==='short_sample'&&<div className="text-[11px] text-warn">短时样本</div>}
     </>:<div className="text-muted-foreground">{sample.status==='budget_exhausted'?'预算暂停':'测试未完成'}</div>}
+    <div className="text-[11px] text-muted-foreground">有效样本：下载 {sample.download_samples ?? '—'} 次／上传 {sample.upload_samples ?? '—'} 次</div>
     <div className="tnum text-[11px] text-muted-foreground">{time(sample.measured_at)}</div>
+    <div className="text-[11px] text-muted-foreground">{sample.city} · {sample.target}</div>
   </div>
 }
 export function BenchmarkSection({node}:{node:PilotNode}) {
   const records=[...node.benchmarks].sort((a,b)=>b.measured_at-a.measured_at)
   return <section className="min-w-0 space-y-3 border-t pt-5" aria-label="定时测速参考">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h3 className="font-medium">定时测速（参考）</h3>
-      <span className="text-xs text-muted-foreground">北京时间 · 每轮最多三次取中位数</span>
+      <h3 className="font-medium">每周测速（仅供参考）</h3>
+      <span className="text-xs text-muted-foreground">北京时间 · 同一节点三次有效结果取中位数</span>
     </div>
     <p className="text-xs leading-relaxed text-muted-foreground">国内用户方向：↓ 下载、↑ 上传。由 VPS 连接国内固定测量点，独立于探针延迟，也不等同于代理协议或家庭宽带速度。</p>
+    <p className="text-xs leading-relaxed text-muted-foreground">测试条件：IPv4 直连、单连接 HTTPS，不经过代理；电信、联通、移动分别使用固定测速点，白天与晚高峰分开统计。每方向连续测试三次并取中位数；有效样本不足三次显示“测试未完成”。</p>
+    <p className="text-xs leading-relaxed text-muted-foreground">以下测试数据仅供参考。实际体验受本地网络环境、测速节点服务器、测试时间段、网络路由及拥塞等多种因素影响，不代表所有用户的实际速度或套餐峰值带宽。</p>
     {!node.budget?.speed_enabled&&<p className="rounded-lg bg-secondary/60 px-3 py-2 text-xs text-muted-foreground">
-      {node.budget?.status==='budget_exhausted'?'本月测速预算已到暂停阈值。':'尚未启用定时测速，正在确认固定测速目标。'}
+      {node.budget?.status==='budget_exhausted'?'本月测速预算已到暂停阈值。':'测速尚未启用：固定测速点仍待通过连接与上传验证，暂未产生有效测速数据。'}
     </p>}
     <div className="overflow-x-auto rounded-lg border">
       <table className="w-full text-left text-xs">
@@ -44,7 +48,7 @@ export function BenchmarkSection({node}:{node:PilotNode}) {
         </tr>)}</tbody>
       </table>
     </div>
-    <p className="text-[11px] text-muted-foreground">计划：14:10–14:25、21:10–21:25；每次每方向最多 100 MB／12 秒。月预算 {(node.monthly_budget_bytes/1e9).toFixed(0)} GB，保守记账 {((node.budget?.used_bytes||0)/1e9).toFixed(2)} GB。</p>
+    <p className="text-[11px] text-muted-foreground">计划：每周日 14:10–14:25、21:10–21:25；每次每方向最多 100 MB／12 秒。月预算 {(node.monthly_budget_bytes/1e9).toFixed(0)} GB，保守记账 {((node.budget?.used_bytes||0)/1e9).toFixed(2)} GB。短于 3 秒的测试会标注“短时样本”。</p>
     <details className="rounded-lg border px-3 py-2 text-xs">
       <summary className="cursor-pointer text-muted-foreground">历史测速记录 · {records.length} 条</summary>
       <div className="mt-2 max-h-64 space-y-2 overflow-y-auto">

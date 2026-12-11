@@ -3,6 +3,7 @@ import { countryName } from "./countries.ts"
 import { monthly } from "./cost.ts"
 import { daysUntil, percent } from "./format.ts"
 import { tk } from "./i18n.ts"
+import { lineCategoryRank, orderedLineGroups } from "./lineCategory.ts"
 
 /** The orders the list can be put in. `default` is the operator's own. */
 export const SORTS = [
@@ -40,8 +41,8 @@ const RANK: Record<Exclude<SortKey, "default" | "name" | "ping">, (n: Node) => n
 
 const collator = new Intl.Collator("zh-CN", { numeric: true, sensitivity: "base" })
 
-/** The operator's order: `sort`, then stable id tie-breaker. */
-const byDefault = (a: Node, b: Node) => a.sort - b.sort || collator.compare(a.id, b.id)
+/** Line category first, then the operator's order and a stable id tie-breaker. */
+const byDefault = (a: Node, b: Node) => lineCategoryRank(a.group) - lineCategoryRank(b.group) || a.sort - b.sort || collator.compare(a.id, b.id)
 
 export function sortNodes(nodes: Node[], key: SortKey, ping?: ReadonlyMap<string, number | null>): Node[] {
   if (key === "default") return [...nodes].sort(byDefault)
@@ -70,6 +71,7 @@ export function searchNodes(nodes: Node[], query: string): Node[] {
   return nodes.filter((n) => {
     const text = [
       n.name, n.group, n.country, n.country && countryName(n.country), n.os, n.arch, n.virt, n.public_remark,
+      n.cfsmServer?._reference?.provider,
       n.remark, n.hostname, n.ip, ...(n.routes ?? []).map((r) => r.value),
     ].filter(Boolean).join("\n").toLowerCase()
     return words.every((word) => text.includes(word))
@@ -110,7 +112,7 @@ export function hasStatus(n: Node, status: Status): boolean {
 }
 
 export function narrow(nodes: Node[], filters: Filters, ping?: ReadonlyMap<string, number | null>) {
-  const groups = [...new Set(nodes.map((n) => n.group ?? "").filter(Boolean))]
+  const groups = orderedLineGroups([...new Set(nodes.map((n) => n.group ?? "").filter(Boolean))])
   const ungrouped = nodes.filter((n) => !n.group).length
   const group =
     filters.group === null || (filters.group === "" ? ungrouped > 0 : groups.includes(filters.group))

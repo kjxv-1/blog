@@ -3,6 +3,7 @@ import {asServer,pilotConfig,type PilotNode} from './pilot'
 import {latestAttempt} from '../components/BenchmarkSection'
 import {serverToNode} from './cfsmAdapter'
 import {verifiedRouteLabel,ROUTE_AUDITS} from './routeAudit'
+import {narrow,NO_FILTERS} from './filter'
 
 const source:PilotNode={id:'jtti-hk',name:'JTTI',provider:'JTTI',region:'香港',bandwidth_mbps:200,
   advertised_route:'中国优化线路',purchase_url:'https://example.com/buy',updated_at:Math.floor(Date.now()/1000),online:true,
@@ -11,6 +12,36 @@ const source:PilotNode={id:'jtti-hk',name:'JTTI',provider:'JTTI',region:'香港'
     uptime_seconds:3600,rx_bps:1234,tx_bps:5678,month_rx_bytes:10000,month_tx_bytes:20000}}
 
 describe('KJXV public metrics → original Glyphscape theme',()=>{
+  it('groups all eight packages by line type while retaining merchant search and regional filtering',()=>{
+    const packages=[
+      {id:'jtti-hk',provider:'JTTI',region:'香港',advertised_route:'中国优化线路'},
+      {id:'bwg-us',provider:'BandwagonHost',region:'美国',advertised_route:'三网精品线路'},
+      {id:'panstar-de',provider:'Panstar',region:'德国',advertised_route:'三网9929'},
+      {id:'panstar-sg',provider:'Panstar',region:'新加坡',advertised_route:'普通线路'},
+      {id:'panstar-us',provider:'Panstar',region:'美国',advertised_route:'三网精品线路'},
+      {id:'panstar-hk',provider:'Panstar',region:'香港',advertised_route:'精品线路',bandwidth_mbps:100,monthly_budget_bytes:512e9},
+      {id:'vmiss-hk',provider:'Vmiss',region:'香港',advertised_route:'普通线路-BGP',bandwidth_mbps:100,monthly_budget_bytes:300e9},
+      {id:'racknerd-us',provider:'RackNerd',region:'美国',advertised_route:'普通线路',bandwidth_mbps:1000,monthly_budget_bytes:3000e9},
+    ]
+    const nodes=packages.map((p,i)=>serverToNode(asServer({...source,...p,name:p.id},i),pilotConfig))
+    const all=narrow(nodes,NO_FILTERS)
+    expect(all.groups).toEqual(['精品线路','优化线路','普通线路'])
+    expect(all.shown.map(n=>n.id)).toEqual(['bwg-us','panstar-de','panstar-us','panstar-hk','jtti-hk','panstar-sg','vmiss-hk','racknerd-us'])
+    expect(narrow(nodes,{...NO_FILTERS,group:'精品线路'}).shown).toHaveLength(4)
+    expect(narrow(nodes,{...NO_FILTERS,group:'优化线路'}).shown.map(n=>n.id)).toEqual(['jtti-hk'])
+    expect(narrow(nodes,{...NO_FILTERS,group:'普通线路'}).shown.map(n=>n.id)).toEqual(['panstar-sg','vmiss-hk','racknerd-us'])
+    expect(narrow(nodes,{...NO_FILTERS,group:'精品线路',region:'US'}).shown).toHaveLength(2)
+    expect(narrow(nodes,{...NO_FILTERS,query:'BandwagonHost'}).shown.map(n=>n.id)).toEqual(['bwg-us'])
+    expect(nodes[1].cfsmServer._reference?.provider).toBe('BandwagonHost')
+    expect(nodes[5].cfsmServer._reference?.monthly_budget_bytes).toBe(512e9)
+    expect(nodes[6].cfsmServer._reference?.monthly_budget_bytes).toBe(300e9)
+    expect(nodes[7].cfsmServer._reference?.monthly_budget_bytes).toBe(3000e9)
+  })
+  it('leaves an unspecified package category pending without inferring one from audited routes',()=>{
+    const n=serverToNode(asServer({...source,id:'bwg-us',advertised_route:''}),pilotConfig)
+    expect(n.group).toBe('待分类')
+    expect(n.cfsmServer.route_ct).toBe('CN2')
+  })
   it.each([['香港','HK'],['美国','US'],['德国','DE'],['新加坡','SG']])('maps %s to the correct flag, region filter and globe marker', (region,code)=>{
     expect(serverToNode(asServer({...source,region}),pilotConfig).country).toBe(code)
   })

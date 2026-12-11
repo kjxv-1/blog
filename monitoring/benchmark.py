@@ -183,6 +183,18 @@ def approved_targets(config):
     return targets
 
 
+def summarize_samples(samples, exhausted=False):
+    """Publish a median only after three valid samples in each direction."""
+    rx = [s['rx']['mbps'] for s in samples if s.get('rx', {}).get('mbps') is not None]
+    tx = [s['tx']['mbps'] for s in samples if s.get('tx', {}).get('mbps') is not None]
+    complete = len(rx) >= 3 and len(tx) >= 3
+    short = any(v['short'] for s in samples for v in s.values())
+    status = 'budget_exhausted' if exhausted else 'failed' if not complete else 'short_sample' if short else 'ok'
+    return dict(status=status, rx_samples=len(rx), tx_samples=len(tx),
+                vps_rx_mbps=statistics.median(rx) if complete and not exhausted else None,
+                vps_tx_mbps=statistics.median(tx) if complete and not exhausted else None)
+
+
 def run(config, period):
     targets = approved_targets(config)
     if not targets:
@@ -215,20 +227,16 @@ def run(config, period):
             if exhausted:
                 break
             time.sleep(3)
-        rx = [s['rx']['mbps'] for s in samples if s.get('rx', {}).get('mbps') is not None]
-        tx = [s['tx']['mbps'] for s in samples if s.get('tx', {}).get('mbps') is not None]
-        short = any(v['short'] for s in samples for v in s.values()) or len(rx) < 3 or len(tx) < 3
-        status = 'budget_exhausted' if exhausted else 'failed' if not rx or not tx else 'short_sample' if short else 'ok'
+        summary = summarize_samples(samples, exhausted)
         result = dict(id=uuid.uuid4().hex, operator=target['operator'], city=target['city'], target=target['name'],
-                      period=period, measured_at=int(time.time()), status=status,
-                      vps_rx_mbps=statistics.median(rx) if rx else None,
-                      vps_tx_mbps=statistics.median(tx) if tx else None,
+                      period=period, measured_at=int(time.time()), **summary,
                       duration_seconds=round(sum(v['seconds'] for s in samples for v in s.values()), 3),
                       wire_bytes=allocated, samples=samples,
-                      rx_samples=len(rx), tx_samples=len(tx), method='single_connection_https_median3',
-                      note='每方向最多 100 MB / 12 秒；三次有效样本取中位数；含连接耗时；流量按预留额度保守记账。')
+                      method='single_connection_https_median3',
+                      note='IPv4 直连、单连接 HTTPS；每方向最多 100 MB / 12 秒，含连接耗时。每方向须有三次有效样本才显示中位数；不足三次记为未完成。数据仅供参考。')
         atomic_json(outbox / (result['id'] + '.json'), result)
-        logging.info('speed_finished operator=%s status=%s', target['operator'], status)
+        logging.info('speed_finished operator=%s status=%s rx_samples=%s tx_samples=%s',
+                     target['operator'], summary['status'], summary['rx_samples'], summary['tx_samples'])
         if exhausted:
             break
 
