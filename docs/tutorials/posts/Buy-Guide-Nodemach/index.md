@@ -1,100 +1,69 @@
 ---
 title: NodeMach 注册与购买图文教程
-description: 邀请注册、产品类型选择，以及 VPS 安装系统和首次连接的操作指引。
+description: 按截图看邀请注册、产品分类，以及 VPS 装系统和查看连接信息。
 tutorial: true
 slug: nodemach
 cover: images/fm.png
 date: 2026-10-24
-updated: 2026-11-04
+updated: 2026-12-12
 tags: [VPS购买与首次使用教程]
 pin: true
 ---
 
-# NodeMach 注册与购买图文教程
+<!-- 上一版在同目录 index.md.bak。若要恢复，用该文件换回 index.md。 -->
 
-本文介绍如何通过小V专属邀请注册、区分产品类型，并以 **CN2 GIA Lite** 为例完成选购。
+[← 返回 VPS 推荐表](../../../recommend/1-vps/index.md)
 
-## 一、通过邀请入口注册
+# NodeMach：注册与装系统
 
-👉 **[点击进入小V专属邀请页面，注册享终身95折](https://www.nodemach.com/welcome?vcd=9467e966)**
+先从邀请入口注册，再区分产品。下面的装系统以 Ubuntu Server 24.04 为例。
 
-打开后，先确认页面出现绿色提示：**「小V的专属邀请，注册即享终身95折」**，再填写用户名、邮箱和密码，阅读服务条款与隐私政策后完成注册。
+👉 **[进入 NodeMach 邀请注册入口](https://www.nodemach.com/welcome?vcd=9467e966)**
 
-![NodeMach 邀请注册页面，确认小V专属邀请及95折提示](images/nodemach注册.png)
+## 第一步：注册
 
-> 如果没有看到专属邀请提示，请重新通过上方邀请入口打开页面，再进行注册。已有账户的邀请归属不会因点击链接而改变。
+打开后先确认绿色提示「小V的专属邀请，注册即享终身95折」，再填用户名、邮箱和密码。
 
-## 二、进入产品服务，选择产品类型
+![邀请注册页](images/nodemach注册.png)
 
-注册并登录后，点击顶部导航中的 **「产品服务」**。图中三个区域分别对应：
+## 第二步：选产品类型
 
-* 产品说明，不清楚的可以咨询博主
+登录后点顶部「产品服务」。下面的 CN2 GIA 是机房 IP，不是住宅 IP。
 
-![NodeMach 产品分类：住宅IP接入服务、住宅VPS与CN2 GIA精品线路VPS](images/nodemach套餐介绍.png)
+![产品分类](images/nodemach套餐介绍.png)
 
-**注意：下方 CN2 GIA 系列属于机房 IP VPS，不属于住宅 IP 产品。**
+## 打开已购买的 VPS { #vps-first-use }
 
----
+在会员中心「我的服务」里点这台 VPS。安装会清空这台机器上的数据。
 
-## 🖥️ VPS初次使用图文教程 { #vps-first-use }
+![打开已购 VPS](images/first-use-01-server.png)
 
-购买完成后，按照下面的第 1～7 步进入控制面板、安装操作系统，再通过邮件获取 VPS 的连接信息。截图以 **Ubuntu Server 24.04 LTS** 为例；后续搭建教程如有系统版本要求，请按对应教程选择。
+## 进入控制面板
 
-!!! warning "安装前先确认服务器状态"
-    以下操作适用于刚购买、尚未部署服务的 VPS。安装或重装系统会清空服务器原有数据；如果已经使用过这台服务器，请先备份，确认后再操作。
+在「系统管理」里点「进入控制面板」。
 
-### 第1步：打开已购买的 VPS
+![进入控制面板](images/first-use-02-control-panel.png)
 
-登录 NodeMach 会员中心，在 **「我的服务」** 中找到已购买的 VPS，点击对应的服务器卡片，进入服务详情页面。
+## 填写服务器名称
 
-![第1步：在 NodeMach 会员中心点击已购买的 VPS](images/first-use-01-server.png)
+顶部进 Servers。Name 只是自己认的备注，例如 `Node`。
 
-### 第2步：进入控制面板
+![填写服务器名称](images/first-use-03-04-server-name.png)
 
-在服务详情的 **「系统管理」** 区域，点击 **「进入控制面板」**，打开用于安装系统和管理服务器的控制面板。
+## 选择系统
 
-![第2步：点击系统管理区域中的进入控制面板](images/first-use-02-control-panel.png)
+展开 Ubuntu，选 Ubuntu Server 24.04 LTS Minimal。
 
-### 第3步：进入 Servers 页面
+![选择 Ubuntu 24.04](images/first-use-05-operating-system.png)
 
-点击控制面板顶部的 **「Servers」**，找到需要配置的服务器，进入系统安装设置页面。若已经显示截图中的 **「Server Setup」** 页面，可以继续下一步。
+## 安装系统
 
-### 第4步：填写服务器名称
+核对版本后点底部的 Install。本例没填 SSH 密钥，密码会发到邮箱。
 
-在 **「Name」** 一栏填写一个便于自己识别的名称，例如 `Node`。这是服务器的备注名称，不是登录账号或密码。
+![点击安装](images/first-use-06-install.png)
 
-下面这张图同时标出了**第 3 步和第 4 步**的位置：
+## 从邮件里看连接信息
 
-![第3、4步：进入 Servers 页面，并在 Name 一栏填写服务器名称](images/first-use-03-04-server-name.png)
+打开安装完成的邮件，看 IP、端口、用户名和密码，填进 SSH 客户端。用自己邮件里的信息。
 
-### 第5步：选择操作系统
-
-向下找到 **「Operating System」**，展开 **「Ubuntu」**，选择截图中的 **「Ubuntu Server 24.04 LTS (Noble Numbat) Minimal」**。选中后，检查对应选项是否出现绿色边框和勾选标记。
-
-![第5步：展开 Ubuntu 并选择 Ubuntu Server 24.04 LTS Minimal](images/first-use-05-operating-system.png)
-
-### 第6步：安装系统并等待完成
-
-继续向下滑动，核对已经选择的系统版本，点击页面底部的 **「Install with Ubuntu Server 24.04 LTS (Noble Numbat)」** 按钮，按页面提示确认并等待安装完成。
-
-本示例没有添加 SSH 密钥，页面提示会在服务器安装完成后，通过邮件发送登录密码。如果你选择了 SSH 密钥登录，请使用自己配置的密钥连接。
-
-![第6步：核对系统版本后点击 Install 安装系统](images/first-use-06-install.png)
-
-安装过程中先等待页面状态更新，不要重复提交安装或重装操作。完成后，再按下一步查看邮件。
-
-### 第7步：查看邮件并连接 VPS
-
-打开注册 NodeMach 时使用的邮箱，找到系统安装完成的通知邮件，查看其中的 **IP 地址、SSH 端口、用户名和密码**。
-
-![第7步：在 NodeMach 系统安装完成邮件中查看 VPS 连接信息](images/first-use-07-connection-email.png)
-
-将**自己的邮件**中的连接信息填入 FinalShell 等 SSH 客户端：
-
-- **主机地址：** 邮件中的 VPS 公网 IP。
-- **端口：** 以邮件显示为准，截图示例为 `22`。
-- **用户名：** 以邮件显示为准，截图示例为 `root`。
-- **密码：** 使用本次安装完成后邮件提供的密码；如果选择的是 SSH 密钥登录，则使用对应密钥。
-
-截图中的信息仅用于说明字段位置，请使用自己服务器的实际信息。若暂未收到邮件，可检查垃圾邮件文件夹，并确认系统已安装完成；仍找不到时可联系客服或提交工单。
-
+![安装完成邮件](images/first-use-07-connection-email.png)

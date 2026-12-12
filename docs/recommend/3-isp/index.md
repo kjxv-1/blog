@@ -35,8 +35,12 @@ hide:
   .isp-recommend-page .isp-card__body p + p { margin-top: 4px; }
   .isp-recommend-page .isp-price { flex: 0 0 auto; color: var(--site-ink); font-size: 16px; font-weight: 700; line-height: 24px; white-space: nowrap; }
   .isp-recommend-page .isp-card__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .isp-recommend-page .isp-mark { margin: 0; color: #c4342d; font-size: 13px; font-weight: 700; line-height: 1.5; }
+  [data-md-color-scheme="slate"] .isp-recommend-page .isp-mark { color: #ff7a72; }
+  .isp-recommend-page .isp-card > .isp-code { align-self: flex-start; }
   .isp-recommend-page .isp-code { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 2px 8px; border-radius: 7px; background: color-mix(in srgb, var(--site-teal) 12%, var(--site-paper)); color: var(--site-ink); font-size: 12px; line-height: 1.4; }
   .isp-recommend-page .isp-code__label { font-weight: 650; }
+  .isp-recommend-page .isp-code strong { color: var(--site-teal); font-weight: 700; }
   .isp-recommend-page .isp-code__none { color: var(--site-muted); font-weight: 650; }
   .isp-recommend-page .isp-code code { padding: 0; background: transparent; color: inherit; font-size: 12px; font-weight: 700; }
   .isp-recommend-page .isp-keep { white-space: nowrap; }
@@ -88,7 +92,9 @@ hide:
     </div>
     <p class="isp-price">34.98美元/月起</p>
   </div>
-  <p class="isp-card__tag">美国 AT&T 真实家庭宽带。</p>
+  <p class="isp-mark">真正的美国家庭宽带住宅 IP</p>
+  <p class="isp-code"><span class="isp-code__label">运营商（共享每日换、节点 D、专线隧道 B）：</span><strong>Verizon</strong></p>
+  <p class="isp-card__tag">节点 A、B 与专线隧道 A 官网未标具体运营商。</p>
   <div class="isp-card__body">
     <p>高速代理：独享 50Mbps 起，<strong>不限流量</strong>，<span class="isp-keep">34.98美元/月起</span></p>
     <p>专线隧道：独享 300Mbps，流量包 100GB 起，59.98美元/月起</p>
@@ -108,7 +114,7 @@ hide:
     <p class="isp-card__name">KiloProxy</p>
     <p class="isp-price">6.99美元／条／月起</p>
   </div>
-  <p class="isp-card__tag">有美国 AT&T，也有其他几家本地宽带运营商的 IP。</p>
+  <p class="isp-mark">美国本土家庭宽带：Verizon、Comcast、AT&T、Wave</p>
   <div class="isp-card__body">
     <p>静态 ISP 独享，<strong>不限流量</strong>，带宽按地区和线路</p>
     <p><span class="isp-keep">6.99美元／条／月起</span>。大陆不能直连</p>
@@ -118,6 +124,9 @@ hide:
     <div class="isp-actions">
       <div class="isp-actions__row">
         <a class="isp-primary" href="https://www.kiloproxy.com/?inviteCode=WCDDF3EG">官网／注册入口</a>
+
+--8<-- "includes/videos.md:kilo-isp"
+
       </div>
     </div>
   </div>
