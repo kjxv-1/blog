@@ -25,9 +25,6 @@ hide:
   .vps-recommend-page .vps-section-note,
   .vps-recommend-page .vps-tier-note { margin: 0 0 0.65rem; }
   .vps-recommend-page .vps-tier-note { color: var(--site-ink); }
-  .vps-recommend-page .vps-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.75rem 0 0; }
-  .vps-recommend-page .vps-choice { display: inline-flex; align-items: center; min-height: 26px; padding: 4px 12px; border: 1px solid var(--site-line); border-radius: 999px; background: var(--site-paper); color: var(--site-ink); font-size: 12px; font-weight: 650; line-height: 1.4; text-decoration: none; }
-  .vps-recommend-page .vps-choice:hover { border-color: var(--site-teal); color: var(--site-teal); }
   .vps-recommend-page .vps-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .vps-recommend-page .vps-card { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; height: 100%; padding: 16px; border: 1px solid var(--site-line); border-radius: 16px; background: var(--site-paper); }
   .vps-recommend-page .vps-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -86,11 +83,6 @@ hide:
 <p class="vps-tier-note">第二，如果当前没有目标国家的 VPS，或者精品线路价格太贵，大家可以考虑选择目标国家周边地区的 VPS 用来进行中转，然后再搭配自己的静态住宅 IP。</p>
 
 <p class="vps-lead">购买入口、图文教程和搭建视频都在对应的卡片里。</p>
-
-<nav class="vps-choices" aria-label="VPS 推荐快速导航">
-  <a class="vps-choice" href="#vps-regions">各地区当前首选</a>
-  <a class="vps-choice" href="#vps-budgets">按预算比较套餐</a>
-</nav>
 
 <h2 id="vps-regions">各地区当前首选</h2>
 
@@ -289,7 +281,7 @@ hide:
   <p class="vps-mark">已断货</p>
   <div class="vps-card__body">
     <p>2核1GB，<span class="vps-em">2.5Gbps带宽</span>，<span class="vps-em">1000GB流量/月</span></p>
-    <p>CN2 GIA / CMIN2 / CUP，依具体机房。</p>
+    <p>洛杉矶：电信 CN2 GIA，联通由电信提供企业级传输，其他方向为电商优化网络。日本大阪 Equinix：Softbank。另有 10 余个机房，线路各不相同。</p>
   </div>
   <div class="vps-card__foot">
     <div class="vps-actions">
@@ -315,7 +307,7 @@ hide:
   <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国、日本、加拿大等 15 个机房可以自行切换</span><span class="vps-line">精品线路</span></p>
   <div class="vps-card__body">
     <p>3核2GB，<span class="vps-em">2.5Gbps带宽</span>，<span class="vps-em">2000GB流量/月</span></p>
-    <p>CN2 GIA / CMIN2 / CUP，依具体机房。</p>
+    <p>洛杉矶：电信 CN2 GIA，联通由电信提供企业级传输，其他方向为电商优化网络。日本大阪 Equinix：Softbank。另有 10 余个机房，线路各不相同。</p>
   </div>
   <div class="vps-card__foot">
     <div class="vps-actions">
@@ -586,10 +578,10 @@ hide:
     </div>
     <p class="vps-price">49.99美元/年</p>
   </div>
-  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国、日本、加拿大等 15 个机房可以自行切换</span><span class="vps-line">普通线路</span></p>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国等6个机房</span><span class="vps-line">普通线路</span></p>
   <div class="vps-card__body">
     <p>2核1GB，1Gbps带宽，<span class="vps-em">1000GB流量/月</span></p>
-    <p>普通国际带宽。</p>
+    <p>多数机房为本地对等，部分机房有到中国的经济型直连。</p>
   </div>
   <div class="vps-card__foot">
     <div class="vps-actions">
@@ -729,11 +721,89 @@ hide:
 
 </div>
 
-<h3>120–350元/月 · 日本、香港精品线路</h3>
+<h3>亚洲顶级 VPS（160–600元/月）</h3>
 
-<p class="vps-tier-note">按 2026 年 12 月 12 日标价，这一档大约是 160–270 元/月。Panstar 香港 HKPro Mini 为 23.99 美元/月，约 160 元。DMIT 东京、香港是 AS3 Premium TINY，流量双向计量，超额后暂停实例：东京 29.90 美元/月，约 200 元；香港 39.90 美元/月，约 267 元。是否可订购及最终金额以官网为准。</p>
+<p class="vps-tier-note">亚洲香港、新加坡、日本精品线路 VPS</p>
 
 <div class="vps-list">
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">搬瓦工（BWG）</p>
+      <p class="vps-card__alias">商务套餐</p>
+    </div>
+    <p class="vps-price">49.99美元/月<small>499.99美元/年</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>新加坡</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>2核2GB，<span class="vps-em">1.5Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
+    <p>电信 CN2 GIA、移动 CMIN2。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=173">直达此套餐</a>
+        <a href="../../tutorials/bwg/">图文教程</a>
+
+--8<-- "includes/videos.md:BWG-vps"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">搬瓦工（BWG）</p>
+      <p class="vps-card__alias">商务套餐</p>
+    </div>
+    <p class="vps-price">49.99美元/月<small>499.99美元/年</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>日本大阪</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>2核2GB，<span class="vps-em">1.5Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
+    <p>入向：电信 CN2 GIA/CTG、联通、移动。出向：电信 CN2 GIA/CTG。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=134">直达此套餐</a>
+        <a href="../../tutorials/bwg/">图文教程</a>
+
+--8<-- "includes/videos.md:BWG-vps"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">搬瓦工（BWG）</p>
+      <p class="vps-card__alias">商务套餐</p>
+    </div>
+    <p class="vps-price">89.99美元/月<small>899.99美元/年</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>香港</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>2核2GB，<span class="vps-em">1Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
+    <p>电信 CN2 GIA、联通、移动直连。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=95">直达此套餐</a>
+        <a href="../../tutorials/bwg/">图文教程</a>
+
+--8<-- "includes/videos.md:BWG-vps"
+
+      </div>
+    </div>
+  </div>
+</article>
 
 <article class="vps-card">
   <div class="vps-card__top">
@@ -811,91 +881,4 @@ hide:
 </article>
 
 </div>
-
-<h3>350元/月以上 · 指定地区精品线路</h3>
-
-<p class="vps-tier-note">适合有香港、新加坡或日本地区要求、预算较高的用户。留意月付与年付的实际支出差异。</p>
-
-<div class="vps-list">
-
-<article class="vps-card">
-  <div class="vps-card__top">
-    <div>
-      <p class="vps-card__name">搬瓦工（BWG）</p>
-      <p class="vps-card__alias">商务套餐</p>
-    </div>
-    <p class="vps-price">49.99美元/月<small>499.99美元/年</small></p>
-  </div>
-  <p class="vps-region"><span><span class="vps-region__label">地区：</span>新加坡</span><span class="vps-line">精品线路</span></p>
-  <div class="vps-card__body">
-    <p>2核2GB，<span class="vps-em">1.5Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
-    <p>CN2 GIA。</p>
-  </div>
-  <div class="vps-card__foot">
-    <div class="vps-actions">
-      <div class="vps-actions__row">
-        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=173">直达此套餐</a>
-        <a href="../../tutorials/bwg/">图文教程</a>
-
---8<-- "includes/videos.md:BWG-vps"
-
-      </div>
-    </div>
-  </div>
-</article>
-
-<article class="vps-card">
-  <div class="vps-card__top">
-    <div>
-      <p class="vps-card__name">搬瓦工（BWG）</p>
-      <p class="vps-card__alias">商务套餐</p>
-    </div>
-    <p class="vps-price">49.99美元/月<small>499.99美元/年</small></p>
-  </div>
-  <p class="vps-region"><span><span class="vps-region__label">地区：</span>日本大阪</span><span class="vps-line">精品线路</span></p>
-  <div class="vps-card__body">
-    <p>2核2GB，<span class="vps-em">1.5Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
-    <p>CN2 GIA。</p>
-  </div>
-  <div class="vps-card__foot">
-    <div class="vps-actions">
-      <div class="vps-actions__row">
-        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=134">直达此套餐</a>
-        <a href="../../tutorials/bwg/">图文教程</a>
-
---8<-- "includes/videos.md:BWG-vps"
-
-      </div>
-    </div>
-  </div>
-</article>
-
-<article class="vps-card">
-  <div class="vps-card__top">
-    <div>
-      <p class="vps-card__name">搬瓦工（BWG）</p>
-      <p class="vps-card__alias">商务套餐</p>
-    </div>
-    <p class="vps-price">89.99美元/月<small>899.99美元/年</small></p>
-  </div>
-  <p class="vps-region"><span><span class="vps-region__label">地区：</span>香港</span><span class="vps-line">精品线路</span></p>
-  <div class="vps-card__body">
-    <p>2核2GB，<span class="vps-em">1Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
-    <p>CN2 GIA / 9929 / CMIN2。</p>
-  </div>
-  <div class="vps-card__foot">
-    <div class="vps-actions">
-      <div class="vps-actions__row">
-        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=95">直达此套餐</a>
-        <a href="../../tutorials/bwg/">图文教程</a>
-
---8<-- "includes/videos.md:BWG-vps"
-
-      </div>
-    </div>
-  </div>
-</article>
-
-</div>
-
 </div>
