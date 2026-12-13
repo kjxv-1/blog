@@ -4,238 +4,898 @@ hide:
   - toc
 ---
 
+<!-- 上一版在同目录 index.md.bak。若要恢复，用该文件换回 index.md。 -->
+
 <style>
-  /* 本页样式独立，不影响其他推荐页和博客文章。 */
-  .md-content__inner:has(.vps-recommend-page) { max-width: 1200px !important; margin: 0 auto !important; }
-  .vps-recommend-page { min-width: 0; }
+  .md-content__inner:has(.vps-recommend-page) { max-width: 1080px !important; margin: 0 auto !important; }
+  .md-content .vps-recommend-page h1 { margin: 0 0 0.35rem; font-size: 26px; font-weight: 700; line-height: 1.35; text-align: center !important; }
+  .vps-recommend-page { min-width: 0; color: var(--site-ink); }
+  .vps-recommend-page h2,
+  .vps-recommend-page h3 { margin: 0; border-bottom: 0; font-weight: 700; line-height: 1.4; text-align: left; scroll-margin-top: 4.5rem; }
+  .vps-recommend-page h2 { margin-top: 1.85rem; padding: 0.9rem 0 0.55rem; border-top: 1px solid var(--site-line); font-size: 20px; text-align: center; }
+  .vps-recommend-page h2.vps-method { margin-top: 0.85rem; padding: 0.15rem 0 0.35rem; border-top: 0; font-size: 16px; text-align: left; }
+  .vps-recommend-page h3 { margin-top: 1.6rem; padding: 0.45rem 0 0.4rem; border-top: 0; font-size: 16px; }
+  .vps-recommend-page p { margin: 0; }
+  .vps-recommend-page .vps-back { margin: 0 0 0.7rem; }
+  .vps-recommend-page .vps-back a { color: var(--site-muted); font-size: 12px; line-height: 1.5; text-decoration: none; }
+  .vps-recommend-page .vps-back a:hover { color: var(--site-teal); }
+  .vps-recommend-page .vps-lead,
+  .vps-recommend-page .vps-section-note,
+  .vps-recommend-page .vps-tier-note { color: var(--site-muted); font-size: 13px; line-height: 1.6; }
+  .vps-recommend-page .vps-section-note,
+  .vps-recommend-page .vps-tier-note { margin: 0 0 0.65rem; }
+  .vps-recommend-page .vps-tier-note { color: var(--site-ink); }
+  .vps-recommend-page .vps-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.75rem 0 0; }
+  .vps-recommend-page .vps-choice { display: inline-flex; align-items: center; min-height: 26px; padding: 4px 12px; border: 1px solid var(--site-line); border-radius: 999px; background: var(--site-paper); color: var(--site-ink); font-size: 12px; font-weight: 650; line-height: 1.4; text-decoration: none; }
+  .vps-recommend-page .vps-choice:hover { border-color: var(--site-teal); color: var(--site-teal); }
+  .vps-recommend-page .vps-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vps-recommend-page .vps-card { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; height: 100%; padding: 16px; border: 1px solid var(--site-line); border-radius: 16px; background: var(--site-paper); }
+  .vps-recommend-page .vps-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .vps-recommend-page .vps-card__name { color: var(--site-ink); font-size: 14px; font-weight: 700; line-height: 24px; }
+  .vps-recommend-page .vps-region { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; color: var(--site-ink); font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .vps-recommend-page .vps-region > span:first-child { min-width: 0; flex: 1 1 auto; }
+  .vps-recommend-page .vps-region__label { margin-right: 0; }
+  .vps-recommend-page .vps-line { flex: 0 0 auto; white-space: nowrap; }
+  .vps-recommend-page .vps-card__alias,
+  .vps-recommend-page .vps-card__tag { color: var(--site-muted); font-size: 12px; line-height: 1.5; }
+  .vps-recommend-page .vps-card__body { color: var(--site-ink); font-size: 13px; line-height: 1.5; }
+  .vps-recommend-page .vps-card__body p + p { margin-top: 4px; }
+  .vps-recommend-page .vps-price { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 2px; color: var(--site-ink); font-size: 16px; font-weight: 700; line-height: 1.3; text-align: right; white-space: nowrap; }
+  .vps-recommend-page .vps-price small { color: var(--site-muted); font-size: 12px; font-weight: 650; }
+  .vps-recommend-page .vps-price.is-hot,
+  .vps-recommend-page .vps-price.is-hot small { color: #c4342d; }
+  .vps-recommend-page .vps-card__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .vps-recommend-page .vps-mark,
+  .vps-recommend-page .vps-em { color: #c4342d; font-weight: 700; }
+  .vps-recommend-page .vps-mark { margin: 0; font-size: 13px; line-height: 1.5; }
+  [data-md-color-scheme="slate"] .vps-recommend-page .vps-mark,
+  [data-md-color-scheme="slate"] .vps-recommend-page .vps-em,
+  [data-md-color-scheme="slate"] .vps-recommend-page .vps-price.is-hot,
+  [data-md-color-scheme="slate"] .vps-recommend-page .vps-price.is-hot small { color: #ff7a72; }
+  .vps-recommend-page .vps-code { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 2px 8px; border-radius: 7px; background: color-mix(in srgb, var(--site-teal) 12%, var(--site-paper)); color: var(--site-ink); font-size: 12px; line-height: 1.4; }
+  .vps-recommend-page .vps-code__label { font-weight: 650; }
+  .vps-recommend-page .vps-code code { padding: 0; background: transparent; color: var(--site-teal); font-size: 12px; font-weight: 700; }
+  .vps-recommend-page .vps-offer { margin: 0; color: var(--site-ink); font-size: 12px; font-weight: 700; line-height: 1.5; }
+  .vps-recommend-page .vps-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .vps-recommend-page .vps-actions__row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vps-recommend-page .vps-actions a { display: inline-flex !important; align-items: center; justify-content: center; gap: 4px !important; min-height: 28px; margin: 0 !important; padding: 0 12px !important; border: 1px solid var(--site-line) !important; border-radius: 10px !important; background: transparent !important; color: var(--site-ink) !important; font-size: 12px !important; font-weight: 650 !important; line-height: 1.3; text-align: center; text-decoration: none !important; }
+  .vps-recommend-page .vps-actions a svg { width: 14px; height: 14px; flex: none; }
+  .vps-recommend-page .vps-actions a.vps-primary { border-color: var(--site-teal) !important; background: var(--site-teal) !important; color: #fff !important; }
+  .vps-recommend-page .vps-actions a.vps-primary:hover { border-color: transparent !important; background: color-mix(in srgb, var(--site-teal) 78%, var(--site-navy-deep)) !important; color: #fff !important; }
+  .vps-recommend-page .vps-actions a:not(.vps-primary):hover { border-color: var(--site-teal) !important; color: var(--site-teal) !important; }
   [data-md-color-scheme="slate"] .vps-recommend-page { --md-typeset-a-color: var(--site-teal); }
-  body[data-md-color-scheme="slate"] .vps-recommend-page table a { color: var(--site-teal); }
-  .vps-recommend-page code { background: var(--site-page); color: var(--site-ink); }
-  .vps-recommend-page .vps-highlight { color: #c53030; font-weight: 700; }
-  .vps-recommend-page .vps-highlight code { color: inherit; }
-  [data-md-color-scheme="slate"] .vps-recommend-page .vps-highlight { color: #ff9797; }
-  .vps-recommend-page .vps-lead { margin: .8rem 0; color: var(--site-muted); font-size: .75rem; line-height: 1.8; }
-  .vps-recommend-page .vps-quick-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.5rem; }
-  .vps-recommend-page .vps-quick-nav a { padding: .35rem .8rem; border: 1px solid var(--site-line); border-radius: 2rem; color: var(--site-ink); font-size: .7rem; line-height: 1.5; }
-  .vps-recommend-page .vps-quick-nav a:hover,
-  .vps-recommend-page .vps-quick-nav a:focus-visible { border-color: var(--site-teal); color: var(--site-teal); }
-  .vps-recommend-page h2[id], .vps-recommend-page h3[id] { scroll-margin-top: 4.5rem; }
-  .vps-recommend-page h2 { margin-top: 1.8rem; font-size: 1rem; text-align: left; }
-  .vps-recommend-page h3 { margin-top: 1.4rem; font-size: .85rem; }
-  .vps-recommend-page .vps-vendors { overflow: hidden; border: 1px solid var(--site-line); border-radius: .5rem; }
-  .vps-recommend-page .vps-vendors__head,
-  .vps-recommend-page .vps-vendor { display: grid; grid-template-columns: minmax(0, 1fr) 7rem 8rem 11.5rem; align-items: center; gap: .5rem; padding: .55rem .75rem; }
-  .vps-recommend-page .vps-vendors__head { border-bottom: 1px solid var(--site-line); background: var(--site-page); color: var(--site-ink); font-size: .65rem; font-weight: 700; }
-  .vps-recommend-page .vps-vendor + .vps-vendor { border-top: 1px solid var(--site-line); }
-  .vps-recommend-page .vps-vendor p { margin: 0; }
-  .vps-recommend-page .vps-vendor__intro { min-width: 0; font-size: .76rem; }
-  .vps-recommend-page .vps-vendor__intro small { display: block; margin-top: .1rem; color: var(--site-muted); font-size: .65rem; }
-  .vps-recommend-page .vps-vendor__actions,
-  .vps-recommend-page .vps-vendor__actions p { display: contents; }
-  /* 继续复用视频片段，仅在本页统一按钮及深浅色外观。 */
-  .vps-recommend-page .vps-vendor__actions a { display: inline-flex !important; justify-self: start; align-items: center; gap: .25rem !important; max-width: 100%; min-height: 1.6rem; margin: 0 !important; padding: .25rem .6rem !important; border: 1px solid var(--site-line) !important; border-radius: 2rem !important; background: var(--site-paper) !important; color: var(--md-typeset-a-color) !important; font-size: .65rem !important; font-weight: 500 !important; line-height: 1.5; white-space: normal; }
-  .vps-recommend-page .vps-vendor__actions a:hover,
-  .vps-recommend-page .vps-vendor__actions a:focus-visible { border-color: var(--site-teal) !important; }
-  .vps-recommend-page .vps-section-note { margin: .5rem 0 .8rem; color: var(--site-muted); font-size: .7rem; line-height: 1.8; }
-  .vps-recommend-page .md-typeset__table { display: block; width: 100%; }
-  .vps-recommend-page table:not([class]) { display: table; width: 100%; min-width: 1060px; table-layout: fixed; border-color: var(--site-line); background: var(--site-paper); color: var(--site-ink); font-size: .67rem; line-height: 1.75; }
-  .vps-recommend-page table:not([class]) th,
-  .vps-recommend-page table:not([class]) td { min-width: 0; padding: .65rem .55rem; vertical-align: top; overflow-wrap: anywhere; }
-  .vps-recommend-page table th { background: var(--site-page); color: var(--site-ink); }
-  .vps-recommend-page table th:nth-child(1) { width: 16%; }
-  .vps-recommend-page table th:nth-child(2) { width: 16%; }
-  .vps-recommend-page table th:nth-child(3) { width: 14%; }
-  .vps-recommend-page table th:nth-child(4) { width: 10%; }
-  .vps-recommend-page table th:nth-child(5) { width: 14%; }
-  .vps-recommend-page table th:nth-child(6) { width: 10%; }
-  .vps-recommend-page table th:nth-child(7) { width: 20%; }
-  .vps-recommend-page table td:first-child strong { white-space: nowrap; }
-  .vps-recommend-page table small { color: var(--site-muted); font-size: .62rem; }
-  @media screen and (max-width: 50em) {
-    .vps-recommend-page .vps-vendors__head { display: none; }
-    .vps-recommend-page .vps-vendor { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .5rem; }
-    .vps-recommend-page .vps-vendor__intro { grid-column: 1 / -1; }
-    .vps-recommend-page .vps-vendor__actions a:last-child { grid-column: 1 / -1; }
+  [data-md-color-scheme="slate"] .vps-recommend-page .vps-actions a.vps-primary { color: var(--site-navy-deep) !important; }
+  [data-md-color-scheme="slate"] .vps-recommend-page .vps-actions a.vps-primary:hover { color: #fff !important; }
+  .vps-recommend-page a:focus-visible { outline: 2px solid var(--site-teal); outline-offset: 2px; }
+  @media screen and (max-width: 40em) {
+    .vps-recommend-page .vps-list { grid-template-columns: 1fr; }
+    .vps-recommend-page .vps-price { white-space: normal; }
+    .vps-recommend-page .vps-region { flex-wrap: wrap; }
   }
 </style>
 
-<div class="vps-recommend-page" markdown="1">
+<div class="vps-recommend-page">
 
-[← 返回推荐资源](../index.md)
+<p class="vps-back"><a href="../">← 返回推荐资源</a></p>
 
-# 🌍 云服务器（VPS）推荐
+<h1>云服务器（VPS）推荐</h1>
 
-<p class="vps-lead">先按目标地区选一款，再按预算比较配置。各厂商的购买入口、图文指引和搭建演示集中在下方，方便选购后继续操作。</p>
+<h2 class="vps-method">选择 VPS 的方法</h2>
 
-<nav class="vps-quick-nav" aria-label="VPS 推荐快速导航">
-  <a href="#vps-vendors">厂商与搭建视频</a>
-  <a href="#vps-regions">各地区当前首选</a>
-  <a href="#vps-budgets">按预算比较套餐</a>
+<p class="vps-tier-note">第一，优先按照自己的目标国家，或者业务客户主要群体的国家来选择 VPS 地区。</p>
+<p class="vps-tier-note">第二，如果当前没有目标国家的 VPS，或者精品线路价格太贵，大家可以考虑选择目标国家周边地区的 VPS 用来进行中转，然后再搭配自己的静态住宅 IP。</p>
+
+<p class="vps-lead">购买入口、图文教程和搭建视频都在对应的卡片里。</p>
+
+<nav class="vps-choices" aria-label="VPS 推荐快速导航">
+  <a class="vps-choice" href="#vps-regions">各地区当前首选</a>
+  <a class="vps-choice" href="#vps-budgets">按预算比较套餐</a>
 </nav>
 
-## 🎬 厂商入口与搭建视频 { #vps-vendors }
+<h2 id="vps-regions">各地区当前首选</h2>
 
-<div class="vps-vendors" markdown="1">
+<p class="vps-section-note">下面套餐很多，不容易选。这里按博主近期的优先推荐，筛出近期有货、效果不错、价格也有性价比的配置，每个地区放 1～2 款。网络效果要结合本地运营商看，库存和价格以下单页为准。</p>
 
-<div class="vps-vendors__head">
-  <span>厂商介绍</span>
-  <span>官网／注册入口</span>
-  <span>购买与首次使用教程</span>
-  <span>相关视频演示</span>
-</div>
+<div class="vps-list">
 
-<div class="vps-vendor" markdown="1">
-<div class="vps-vendor__intro" markdown="1">
-**搬瓦工 · BandwagonHost**
-<small>多机房套餐与精品线路</small>
-</div>
-<div class="vps-vendor__actions" markdown="1">
-[官网／注册入口](https://bwh81.net/aff.php?aff=81595)
-[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Bwg/index.md)
---8<-- "includes/videos.md:BWG-vps"
-</div>
-</div>
+<article class="vps-card">
+  <div class="vps-card__top">
+    <p class="vps-card__name">NodeMach</p>
+    <p class="vps-price">9.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国</span><span class="vps-line">电信精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核2GB，1000Mbps带宽，1000GB流量/月</p>
+    <p><span class="vps-em">电信 CN2 GIA</span>，<span class="vps-em">联通 4837（普通线路）</span>，<span class="vps-em">移动 CMI（普通线路）</span>。</p>
+    <p class="vps-mark">仅推荐电信用户使用</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。</p>
+    <div class="vps-actions">
+      <p class="vps-offer">邀请注册永久95折</p>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.nodemach.com/welcome?vcd=9467e966">官网／注册入口</a>
+        <a href="../../tutorials/nodemach/">图文教程</a>
 
-<div class="vps-vendor" markdown="1">
-<div class="vps-vendor__intro" markdown="1">
-**NodeMach**
-<small>美国 CN2 GIA 线路，邀请注册优惠</small>
-</div>
-<div class="vps-vendor__actions" markdown="1">
-[官网／注册入口](https://www.nodemach.com/welcome?vcd=9467e966)
-[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Nodemach/index.md)
 --8<-- "includes/videos.md:IP_Ban_Fix"
-</div>
-</div>
 
-<div class="vps-vendor" markdown="1">
-<div class="vps-vendor__intro" markdown="1">
-**JTTI**
-<small>香港、日本轻量云，留意流量与付款周期</small>
-</div>
-<div class="vps-vendor__actions" markdown="1">
-[官网／注册入口](https://www.jtti.cc?k=T7KBH7)
-[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Jtti/index.md)
---8<-- "includes/videos.md:VPN-JT"
-</div>
-</div>
+      </div>
+    </div>
+  </div>
+</article>
 
-<div class="vps-vendor" markdown="1">
-<div class="vps-vendor__intro" markdown="1">
-**VMiss**
-<small>按地区和线路分类选购</small>
-</div>
-<div class="vps-vendor__actions" markdown="1">
-[官网／注册入口](https://app.vmiss.com/aff.php?aff=3992)
-[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Vmiss/index.md)
---8<-- "includes/videos.md:vmiss"
-</div>
-</div>
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">Panstar</p>
+      <p class="vps-card__alias">美国精品 DC2 · Nano</p>
+    </div>
+    <p class="vps-price is-hot">6.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国洛杉矶 DC2</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，10GB SSD，500Mbps带宽，<span class="vps-em">512GiB流量/月</span></p>
+    <p>CN2 GIA / 9929 / CMIN2。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a href="https://panstar.ai/activities?aff=DCAD1VCH">官方优惠码 领取网址</a>
+      </div>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://panstar.ai/servers?regionId=6&nodeId=26&productId=36&planId=678&cycle=1&aff=DCAD1VCH">直达此套餐</a>
+        <a href="../../tutorials/panstar/#panstar-us">图文教程</a>
 
-<div class="vps-vendor" markdown="1">
-<div class="vps-vendor__intro" markdown="1">
-**Panstar**
-<small>先选地区，再核对产品线路与套餐</small>
-</div>
-<div class="vps-vendor__actions" markdown="1">
-[官网／注册入口](https://panstar.ai/register?aff=DCAD1VCH)
-[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Panstar/index.md)
 --8<-- "includes/videos.md:panstar20260831"
-</div>
-</div>
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">JTTI</p>
+      <p class="vps-card__alias">香港轻量云</p>
+    </div>
+    <p class="vps-price">12.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>香港</span><span class="vps-line">优化线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，<span class="vps-em">800GB流量/月</span></p>
+    <p>中国优化。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">截图参考价。按推荐配置选购。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.jtti.cc/zh/light_cloud.html?k=T7KBH7">官网／注册入口</a>
+        <a href="../../tutorials/jtti/#jtti-hk">图文教程</a>
+
+--8<-- "includes/videos.md:VPN-JT"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">JTTI</p>
+      <p class="vps-card__alias">日本轻量云</p>
+    </div>
+    <p class="vps-price">12.61美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>日本</span><span class="vps-line">优化线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，<span class="vps-em">800GB流量/月</span></p>
+    <p>中国优化。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">截图参考价。按推荐配置选购。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.jtti.cc/zh/light_cloud.html?k=T7KBH7">官网／注册入口</a>
+        <a href="../../tutorials/jtti/#jtti-jp">图文教程</a>
+
+--8<-- "includes/videos.md:VPN-JT"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">Panstar</p>
+      <p class="vps-card__alias">新加坡（普通线路）</p>
+    </div>
+    <p class="vps-price is-hot">4.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>新加坡</span><span class="vps-line">普通线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，1000Mbps带宽，<span class="vps-em">1024GB流量/月</span></p>
+    <p>国际宽带。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a href="https://panstar.ai/activities?aff=DCAD1VCH">官方优惠码 领取网址</a>
+      </div>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://panstar.ai/servers?regionId=8&nodeId=18&productId=24&planId=272&cycle=1&aff=DCAD1VCH">直达此套餐</a>
+        <a href="../../tutorials/panstar/">图文教程</a>
+
+--8<-- "includes/videos.md:panstar20260831"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">Panstar</p>
+      <p class="vps-card__alias">德国9929</p>
+    </div>
+    <p class="vps-price is-hot">6.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>德国</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，1000Mbps带宽，<span class="vps-em">1024GB流量/月</span></p>
+    <p>9929。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a href="https://panstar.ai/activities?aff=DCAD1VCH">官方优惠码 领取网址</a>
+      </div>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://panstar.ai/servers?regionId=7&productId=21&planId=236&cycle=1&aff=DCAD1VCH">直达此套餐</a>
+        <a href="../../tutorials/panstar/#panstar-de">图文教程</a>
+
+--8<-- "includes/videos.md:panstar20260831"
+
+      </div>
+    </div>
+  </div>
+</article>
 
 </div>
 
-## 📍 各地区当前首选 { #vps-regions }
+<h2 id="vps-budgets">按预算比较套餐</h2>
 
-<p class="vps-section-note">每个地区先列一款兼顾价格与配置的套餐，供快速比较；网络效果仍需结合本地运营商测试。整理日期：2026 年 11 月 10 日。以下沿用本站既有套餐资料，价格和优惠以结算页面为准。</p>
+<p class="vps-section-note">点击“直达此套餐”可查看对应配置；点击“官网／注册入口”后，按同一张卡片里的“图文教程”选择配置。表内价格为原有记录，优惠适用条件、库存与最终金额请在下单前核对。</p>
 
-<!-- 地区首选与预算表引用同一套餐时，更新请同时核对配置、价格和入口。 -->
-<!-- 话术维护：具体商品链接统一“直达此套餐”；其余购买入口统一“官网／注册入口”；教程链接统一“购买与首次使用教程”，每行同一篇只保留一个入口；不添加库存状态标签。 -->
+<h3>90–120元/月 · 精品线路与多机房</h3>
 
-| 厂商名称 | 配置说明 | 回程线路 | 机房位置 | 价格 | 购买链接 | 优惠码及<br>购买与首次使用教程 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **NodeMach** | 1核2GB<br>1000Mbps带宽<br>1000GB流量/月 | 电信CN2 GIA<br>联通4837 | 美国 | 9.99美元/月 | [官网／注册入口](https://www.nodemach.com/welcome?vcd=9467e966)<br><small>按推荐配置选购</small> | 邀请注册永久95折<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Nodemach/index.md)<br>**仅推荐电信用户** |
-| **Panstar**<br>美国精品 DC2 · Nano | 1核1GB<br>10GB SSD<br>500Mbps带宽<br><strong class="vps-highlight">512GiB流量/月</strong> | CN2 GIA / 9929 / CMIN2 | 美国洛杉矶 DC2 | <strong class="vps-highlight">6.99美元/月</strong> | [直达此套餐](https://panstar.ai/servers?regionId=6&nodeId=26&productId=36&planId=678&cycle=1&aff=DCAD1VCH) | [官方优惠码 领取网址](https://panstar.ai/activities?aff=DCAD1VCH)<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Panstar/index.md#panstar-us) |S
-| **JTTI**<br>香港轻量云 | 1核1GB<br>200Mbps带宽<br><strong class="vps-highlight">800GB流量/月</strong> | 中国优化 | **香港** | 12.99美元/月<br><small>截图参考价</small> | [官网／注册入口](https://www.jtti.cc/zh/light_cloud.html?k=T7KBH7)<br><small>按推荐配置选购</small> | <br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Jtti/index.md#jtti-hk)|
-| **JTTI**<br>日本轻量云 | 1核1GB<br>200Mbps带宽<br><strong class="vps-highlight">800GB流量/月</strong> | 中国优化 | **日本** | 12.61美元/月<br><small>截图参考价</small> | [官网／注册入口](https://www.jtti.cc/zh/light_cloud.html?k=T7KBH7)<br><small>按推荐配置选购</small> | <br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Jtti/index.md#jtti-jp)|
-| **Panstar**<br>新加坡（普通线路） | 1核1GB<br>1000Mbps带宽<br><strong class="vps-highlight">1024GB流量/月</strong> | 国际宽带 | 新加坡 | <strong class="vps-highlight">4.99美元/月</strong> | [直达此套餐](https://panstar.ai/servers?regionId=8&nodeId=18&productId=24&planId=272&cycle=1&aff=DCAD1VCH) | [官方优惠码 领取网址](https://panstar.ai/activities?aff=DCAD1VCH)<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Panstar/index.md) |
-| **Panstar**<br>德国9929 | 1核1GB<br>1000Mbps带宽<br><strong class="vps-highlight">1024GB流量/月</strong> | 9929 | **德国** | <strong class="vps-highlight">6.99美元/月</strong> | [直达此套餐](https://panstar.ai/servers?regionId=7&productId=21&planId=236&cycle=1&aff=DCAD1VCH) | [官方优惠码 领取网址](https://panstar.ai/activities?aff=DCAD1VCH)<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Panstar/index.md#panstar-de) |
+<p class="vps-tier-note">适合预算较充足、看重线路及机房迁移灵活性的用户。价格按实际付款周期列出。</p>
 
-## 💰 按预算比较套餐 { #vps-budgets }
+<div class="vps-list">
 
-<p class="vps-section-note">点击“直达此套餐”可查看对应配置；点击“官网／注册入口”后，按同一行的“购买与首次使用教程”选择配置。表内价格为原有记录，优惠适用条件、库存与最终金额请在下单前核对。窄屏可左右滑动表格。</p>
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">搬瓦工（BWG）</p>
+      <p class="vps-card__alias">商务套餐</p>
+    </div>
+    <p class="vps-price">49.99美元/季<small>169.99美元/年</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国、日本、加拿大等 15 个机房可以自行切换</span><span class="vps-line">精品线路</span></p>
+  <p class="vps-mark">已断货</p>
+  <div class="vps-card__body">
+    <p>2核1GB，<span class="vps-em">2.5Gbps带宽</span>，<span class="vps-em">1000GB流量/月</span></p>
+    <p>CN2 GIA / CMIN2 / CUP，依具体机房。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=87">直达此套餐</a>
+        <a href="../../tutorials/bwg/">图文教程</a>
 
-### 🥇 90–120元/月 · 精品线路与多机房
+--8<-- "includes/videos.md:BWG-vps"
 
-适合预算较充足、看重线路及机房迁移灵活性的用户。价格按实际付款周期列出。
+      </div>
+    </div>
+  </div>
+</article>
 
-| 厂商名称 | 配置说明 | 回程线路 | 机房位置 | 价格 | 购买链接 | 优惠码及<br>购买与首次使用教程 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **搬瓦工（BWG）**<br>商务套餐 | 2核1GB<br><strong class="vps-highlight">2.5Gbps带宽</strong><br><strong class="vps-highlight">1000GB流量/月</strong> | CN2 GIA / CMIN2 / CUP<br>依具体机房 | 美国等15个机房 | 49.99美元/季<br>169.99美元/年 | [直达此套餐](https://bwh81.net/aff.php?aff=81595&pid=87) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Bwg/index.md)<br> **已断货**|
-| **搬瓦工（BWG）**<br>商务套餐 | 3核2GB<br><strong class="vps-highlight">2.5Gbps带宽</strong><br><strong class="vps-highlight">2000GB流量/月</strong> | CN2 GIA / CMIN2 / CUP<br>依具体机房 | 美国等15个机房 | 89.99美元/季<br>299.99美元/年 | [直达此套餐](https://bwh81.net/aff.php?aff=81595&pid=88) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Bwg/index.md)<br> |
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">搬瓦工（BWG）</p>
+      <p class="vps-card__alias">商务套餐</p>
+    </div>
+    <p class="vps-price">89.99美元/季<small>299.99美元/年</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国、日本、加拿大等 15 个机房可以自行切换</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>3核2GB，<span class="vps-em">2.5Gbps带宽</span>，<span class="vps-em">2000GB流量/月</span></p>
+    <p>CN2 GIA / CMIN2 / CUP，依具体机房。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=88">直达此套餐</a>
+        <a href="../../tutorials/bwg/">图文教程</a>
 
-### 🥈 50–100元/月 · 流量与价格兼顾
+--8<-- "includes/videos.md:BWG-vps"
 
-适合有一定流量需求的用户。请按地区、线路和付款周期选择；JTTI 价格为本次购买教程中的截图参考价。
-
-<p class="vps-section-note">DMIT 三款均为 AS3 平台的 Premium 精品线路 TINY 套餐，含 1 个 IPv4 与 IPv6 /64 网段，流量为双向计量；按 2026 年 11 月 9 日官方订购页截图记录美元月付价。日本、香港套餐高于本档预算，集中列出便于比较；是否可订购及最终金额以官网为准。</p>
-
-| 厂商名称 | 配置说明 | 回程线路 | 机房位置 | 价格 | 购买链接 | 优惠码及<br>购买与首次使用教程 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **NodeMach** | 1核2GB<br>1000Mbps带宽<br>1000GB流量/月 | 电信CN2 GIA<br>联通4837 | 美国 | 9.99美元/月 | [官网／注册入口](https://www.nodemach.com/welcome?vcd=9467e966)<br><small>按推荐配置选购</small> | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Nodemach/index.md)<br><br>邀请注册永久95折 |
-| **DMIT**<br>LAX.AS3.Pro.TINY | 1核2GB<br>20GB SSD<br><strong class="vps-highlight">1Gbps带宽</strong><br><strong class="vps-highlight">1000GB流量/月</strong><br><small>超额后降至4Mbps不限量</small> | Premium 精品线路<br>含 CN2 GIA | **美国洛杉矶** | <strong class="vps-highlight">10.90美元/月</strong> | [官网／注册入口](https://www.dmit.io/aff.php?aff=25524)<br><small>按推荐配置选购</small> | <br>地区选 Los Angeles<br>Premium → AS3 → TINY |
-| **DMIT**<br>TYO.AS3.Pro.TINY | 1核1GB<br>20GB SSD<br><strong class="vps-highlight">1Gbps带宽</strong><br><strong class="vps-highlight">500GB流量/月</strong><br><small>流量超额后暂停实例</small> | Premium 精品线路<br>含 CN2 GIA | **日本东京** | <strong class="vps-highlight">21.90美元/月</strong> | [官网／注册入口](https://www.dmit.io/aff.php?aff=25524)<br><small>按推荐配置选购</small> | <br>地区选 Tokyo<br>Premium → AS3 → TINY |
-| **DMIT**<br>HKG.AS3.Pro.TINY | 1核1GB<br>20GB SSD<br><strong class="vps-highlight">1Gbps带宽</strong><br><strong class="vps-highlight">500GB流量/月</strong><br><small>流量超额后暂停实例</small> | Premium 精品线路<br>含 CN2 GIA | **中国香港** | <strong class="vps-highlight">39.90美元/月</strong> | [官网／注册入口](https://www.dmit.io/aff.php?aff=25524)<br><small>按推荐配置选购</small> | <br>地区选 Hong Kong<br>Premium → AS3 → TINY |
-| **JTTI**<br>日本轻量云 | 1核1GB<br>200Mbps带宽<br><strong class="vps-highlight">800GB流量/月</strong> | 中国优化 | 日本 | 12.61美元/月<br><small>截图参考价</small> | [官网／注册入口](https://www.jtti.cc/zh/light_cloud.html?k=T7KBH7)<br><small>按推荐配置选购</small> | <br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Jtti/index.md#jtti-jp)|
-| **JTTI**<br>香港轻量云 | 1核1GB<br>200Mbps带宽<br><strong class="vps-highlight">800GB流量/月</strong> | 中国优化 | 香港 | 12.99美元/月<br><small>截图参考价</small> | [官网／注册入口](https://www.jtti.cc/zh/light_cloud.html?k=T7KBH7)<br><small>按推荐配置选购</small> | <br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Jtti/index.md#jtti-hk)|
-| **华纳云** | 1核1GB<br>200Mbps带宽<br>800GB流量/月 | 中国优化 | 日本 | 68.4元/月<br>136.80元/季度 | [官网／注册入口](https://www.hncloud.com/light_cloud.html?k=kejixiaov)<br><small>按推荐配置选购</small> |  |
-| **华纳云** | 1核1GB<br>200Mbps带宽<br>800GB流量/月 | 中国优化 | 香港 | 70.4元/月<br>140.80元/季度 | [官网／注册入口](https://www.hncloud.com/light_cloud.html?k=kejixiaov)<br><small>按推荐配置选购</small> |  |
-
-### 🥉 50元/月以下 · 低预算选择
-
-先确认目标地区与运营商线路，再比较流量和付款周期。
-
-| 厂商名称 | 配置说明 | 回程线路 | 机房位置 | 价格 | 购买链接 | 优惠码及<br>购买与首次使用教程 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Panstar**<br>美国精品 DC2 · Nano | 1核1GB<br>10GB SSD<br>500Mbps带宽<br><strong class="vps-highlight">512GiB流量/月</strong> | CN2 GIA / 9929 / CMIN2 | 美国洛杉矶 DC2 | <strong class="vps-highlight">6.99美元/月</strong> | [直达此套餐](https://panstar.ai/servers?regionId=6&nodeId=26&productId=36&planId=678&cycle=1&aff=DCAD1VCH) | [官方优惠码 领取网址](https://panstar.ai/activities?aff=DCAD1VCH)<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Panstar/index.md#panstar-us) |
-| **Panstar**<br>德国 9929 | 1核1GB<br>1000Mbps带宽<br><strong class="vps-highlight">1024GB流量/月</strong> | 9929 | 德国 | <strong class="vps-highlight">6.99美元/月</strong> | [直达此套餐](https://panstar.ai/servers?regionId=7&productId=21&planId=236&cycle=1&aff=DCAD1VCH) | [官方优惠码 领取网址](https://panstar.ai/activities?aff=DCAD1VCH)<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Panstar/index.md#panstar-de) |
-| **Panstar**<br>新加坡（普通线路） | 1核1GB<br>1000Mbps带宽<br><strong class="vps-highlight">1024GB流量/月</strong> | 国际宽带 | 新加坡 | <strong class="vps-highlight">4.99美元/月</strong> | [直达此套餐](https://panstar.ai/servers?regionId=8&nodeId=18&productId=24&planId=272&cycle=1&aff=DCAD1VCH) | [官方优惠码 领取网址](https://panstar.ai/activities?aff=DCAD1VCH)<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Panstar/index.md) |
-| **搬瓦工（BWG）**<br>基础套餐 | 2核1GB<br>1Gbps带宽<br><strong class="vps-highlight">1000GB流量/月</strong> | 普通国际带宽 | 美国等6个机房 | 49.99美元/年 | [直达此套餐](https://bwh81.net/aff.php?aff=81595&pid=44) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Bwg/index.md)<br> |
-| **VMiss** | 1核1GB<br>200Mbps带宽<br>300GB流量/月 | CN2 GIA<br>适合电信用户 | 美国洛杉矶 | 6加元/月 | [官网／注册入口](https://app.vmiss.com/aff.php?aff=3992)<br><small>按推荐配置选购</small> | 优惠码：`10%OFF`<br>左侧选“美国－洛杉矶－CN2 GIA”<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Vmiss/index.md) |
-| **VMiss** | 1核1GB<br>200Mbps带宽<br>400GB流量/月 | CMIN2<br>适合移动用户 | 美国洛杉矶 | 5加元/月 | [官网／注册入口](https://app.vmiss.com/aff.php?aff=3992)<br><small>按推荐配置选购</small> | 优惠码：`10%OFF`<br>左侧选“美国－洛杉矶－CMIN2”<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Vmiss/index.md) |
-| **VMiss** | 1核1GB<br>200Mbps带宽<br>500GB流量/月 | 9929<br>适合联通用户 | 美国洛杉矶 | 5加元/月 | [官网／注册入口](https://app.vmiss.com/aff.php?aff=3992)<br><small>按推荐配置选购</small> | 优惠码：`10%OFF`<br>左侧选“美国－洛杉矶－9929”<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Vmiss/index.md) |
-| **VMiss** | 1核1GB<br>200Mbps带宽<br>500GB流量/月 | 国际带宽<br>BGP三网融合 | 香港／日本东京 | 5加元/月 | [官网／注册入口](https://app.vmiss.com/aff.php?aff=3992)<br><small>按推荐配置选购</small> | 优惠码：`10%OFF`<br>左侧选“中国－香港－BGP”或“日本－东京－BGP”<br>[购买与首次使用教程](../../tutorials/posts/Buy-Guide-Vmiss/index.md) |
-| **RackNerd**| 1核1GB<br>1Gbps带宽<br><strong class="vps-highlight">3TB流量/月</strong> | 普通线路 | 多个地点 | <strong class="vps-highlight">21.99美元/年</strong> | [官网／注册入口](https://my.racknerd.com/aff.php?aff=20372) | **适合初次练手<BR>搭建备用应急节点** |
-
-### 🏆 350元/月以上 · 指定地区精品线路
-
-适合有香港、新加坡或日本地区要求、预算较高的用户。留意月付与年付的实际支出差异。
-
-| 厂商名称 | 配置说明 | 回程线路 | 机房位置 | 价格 | 购买链接 | 优惠码及<br>购买与首次使用教程 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **搬瓦工（BWG）**<br>商务套餐 | 2核2GB<br><strong class="vps-highlight">1.5Gbps带宽</strong><br><strong class="vps-highlight">500GB流量/月</strong> | CN2 GIA | 新加坡 | 49.99美元/月<br>499.99美元/年 | [直达此套餐](https://bwh81.net/aff.php?aff=81595&pid=173) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Bwg/index.md)<br> |
-| **搬瓦工（BWG）**<br>商务套餐 | 2核2GB<br><strong class="vps-highlight">1.5Gbps带宽</strong><br><strong class="vps-highlight">500GB流量/月</strong> | CN2 GIA | 日本大阪 | 49.99美元/月<br>499.99美元/年 | [直达此套餐](https://bwh81.net/aff.php?aff=81595&pid=134) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Bwg/index.md)<br> |
-| **搬瓦工（BWG）**<br>商务套餐 | 2核2GB<br><strong class="vps-highlight">1Gbps带宽</strong><br><strong class="vps-highlight">500GB流量/月</strong> | CN2 GIA / 9929 / CMIN2 | 香港 | 89.99美元/月<br>899.99美元/年 | [直达此套餐](https://bwh81.net/aff.php?aff=81595&pid=95) | [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Bwg/index.md)<br> |
-
-### 🛒 VMiss 购买与首次使用教程 { #buy-vmiss }
-
-📖 [购买与首次使用教程](../../tutorials/posts/Buy-Guide-Vmiss/index.md)，按线路分类图和步骤说明继续操作。
-
-1. 通过上方的官网／注册入口打开网站，注册或登录账户。
-2. 按推荐行的地区与线路选择左侧产品分类，例如“美国－洛杉矶－CN2 GIA”。
-3. 对照该行的 CPU、内存、带宽与流量选择套餐；同一地区的不同线路不要混选。
-4. 结算时尝试填写 `10%OFF`，确认优惠是否适用、最终金额及付款周期，再提交订单。若缺货，可稍后查看或返回地区首选比较其他产品。
+      </div>
+    </div>
+  </div>
+</article>
 
 </div>
 
+<h3>50–100元/月 · 流量与价格兼顾</h3>
 
+<p class="vps-tier-note">适合有一定流量需求的用户。请按地区、线路和付款周期选择；JTTI 价格为本次购买教程中的截图参考价。</p>
 
+<p class="vps-section-note">DMIT 洛杉矶这款是 AS3 平台的 Premium TINY，含 1 个 IPv4 与 IPv6 /64 网段，流量为双向计量。2026 年 12 月 12 日公开标价 11.90 美元/月，约合 80 元，仍放在本档。东京、香港月付更高，已改到后面的价位。是否可订购及最终金额以官网为准。</p>
 
+<div class="vps-list">
 
+<article class="vps-card">
+  <div class="vps-card__top">
+    <p class="vps-card__name">NodeMach</p>
+    <p class="vps-price">9.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国</span><span class="vps-line">电信精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核2GB，1000Mbps带宽，1000GB流量/月</p>
+    <p><span class="vps-em">电信 CN2 GIA</span>，<span class="vps-em">联通 4837（普通线路）</span>，<span class="vps-em">移动 CMI（普通线路）</span>。</p>
+    <p class="vps-mark">仅推荐电信用户使用</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。</p>
+    <div class="vps-actions">
+      <p class="vps-offer">邀请注册永久95折</p>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.nodemach.com/welcome?vcd=9467e966">官网／注册入口</a>
+        <a href="../../tutorials/nodemach/">图文教程</a>
 
+--8<-- "includes/videos.md:IP_Ban_Fix"
 
+      </div>
+    </div>
+  </div>
+</article>
 
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">DMIT</p>
+      <p class="vps-card__alias">LAX.AS3.Pro.TINY</p>
+    </div>
+    <p class="vps-price is-hot">11.90美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国洛杉矶</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核2GB，20GB SSD，<span class="vps-em">1Gbps带宽</span>，<span class="vps-em">1000GB流量/月</span></p>
+    <p>超额后降至4Mbps不限量。Premium 精品线路，含 CN2 GIA。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。地区选 Los Angeles，Premium → AS3 → TINY。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.dmit.io/aff.php?aff=25524">官网／注册入口</a>
+      </div>
+    </div>
+  </div>
+</article>
 
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">JTTI</p>
+      <p class="vps-card__alias">日本轻量云</p>
+    </div>
+    <p class="vps-price">12.61美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>日本</span><span class="vps-line">优化线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，<span class="vps-em">800GB流量/月</span></p>
+    <p>中国优化。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">截图参考价。按推荐配置选购。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.jtti.cc/zh/light_cloud.html?k=T7KBH7">官网／注册入口</a>
+        <a href="../../tutorials/jtti/#jtti-jp">图文教程</a>
 
+--8<-- "includes/videos.md:VPN-JT"
 
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">JTTI</p>
+      <p class="vps-card__alias">香港轻量云</p>
+    </div>
+    <p class="vps-price">12.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>香港</span><span class="vps-line">优化线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，<span class="vps-em">800GB流量/月</span></p>
+    <p>中国优化。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">截图参考价。按推荐配置选购。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.jtti.cc/zh/light_cloud.html?k=T7KBH7">官网／注册入口</a>
+        <a href="../../tutorials/jtti/#jtti-hk">图文教程</a>
+
+--8<-- "includes/videos.md:VPN-JT"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <p class="vps-card__name">华纳云</p>
+    <p class="vps-price">68.4元/月<small>136.80元/季度</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>日本</span><span class="vps-line">优化线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，800GB流量/月</p>
+    <p>中国优化。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.hncloud.com/light_cloud.html?k=kejixiaov">官网／注册入口</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <p class="vps-card__name">华纳云</p>
+    <p class="vps-price">70.4元/月<small>140.80元/季度</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>香港</span><span class="vps-line">优化线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，800GB流量/月</p>
+    <p>中国优化。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.hncloud.com/light_cloud.html?k=kejixiaov">官网／注册入口</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+</div>
+
+<h3>50元/月以下 · 低预算选择</h3>
+
+<p class="vps-tier-note">先确认目标地区与运营商线路，再比较流量和付款周期。</p>
+
+<div class="vps-list">
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">Panstar</p>
+      <p class="vps-card__alias">美国精品 DC2 · Nano</p>
+    </div>
+    <p class="vps-price is-hot">6.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国洛杉矶 DC2</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，10GB SSD，500Mbps带宽，<span class="vps-em">512GiB流量/月</span></p>
+    <p>CN2 GIA / 9929 / CMIN2。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a href="https://panstar.ai/activities?aff=DCAD1VCH">官方优惠码 领取网址</a>
+      </div>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://panstar.ai/servers?regionId=6&nodeId=26&productId=36&planId=678&cycle=1&aff=DCAD1VCH">直达此套餐</a>
+        <a href="../../tutorials/panstar/#panstar-us">图文教程</a>
+
+--8<-- "includes/videos.md:panstar20260831"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">Panstar</p>
+      <p class="vps-card__alias">德国 9929</p>
+    </div>
+    <p class="vps-price is-hot">6.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>德国</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，1000Mbps带宽，<span class="vps-em">1024GB流量/月</span></p>
+    <p>9929。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a href="https://panstar.ai/activities?aff=DCAD1VCH">官方优惠码 领取网址</a>
+      </div>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://panstar.ai/servers?regionId=7&productId=21&planId=236&cycle=1&aff=DCAD1VCH">直达此套餐</a>
+        <a href="../../tutorials/panstar/#panstar-de">图文教程</a>
+
+--8<-- "includes/videos.md:panstar20260831"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">Panstar</p>
+      <p class="vps-card__alias">新加坡（普通线路）</p>
+    </div>
+    <p class="vps-price is-hot">4.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>新加坡</span><span class="vps-line">普通线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，1000Mbps带宽，<span class="vps-em">1024GB流量/月</span></p>
+    <p>国际宽带。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a href="https://panstar.ai/activities?aff=DCAD1VCH">官方优惠码 领取网址</a>
+      </div>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://panstar.ai/servers?regionId=8&nodeId=18&productId=24&planId=272&cycle=1&aff=DCAD1VCH">直达此套餐</a>
+        <a href="../../tutorials/panstar/">图文教程</a>
+
+--8<-- "includes/videos.md:panstar20260831"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">搬瓦工（BWG）</p>
+      <p class="vps-card__alias">基础套餐</p>
+    </div>
+    <p class="vps-price">49.99美元/年</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国、日本、加拿大等 15 个机房可以自行切换</span><span class="vps-line">普通线路</span></p>
+  <div class="vps-card__body">
+    <p>2核1GB，1Gbps带宽，<span class="vps-em">1000GB流量/月</span></p>
+    <p>普通国际带宽。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=44">直达此套餐</a>
+        <a href="../../tutorials/bwg/">图文教程</a>
+
+--8<-- "includes/videos.md:BWG-vps"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <p class="vps-card__name">VMiss</p>
+    <p class="vps-price">6加元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国洛杉矶</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，300GB流量/月</p>
+    <p>CN2 GIA，适合电信用户。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。左侧选“美国－洛杉矶－CN2 GIA”。</p>
+    <div class="vps-actions">
+      <p class="vps-code"><span class="vps-code__label">优惠码：</span><code>10%OFF</code></p>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://app.vmiss.com/aff.php?aff=3992">官网／注册入口</a>
+        <a href="../../tutorials/vmiss/">图文教程</a>
+
+--8<-- "includes/videos.md:vmiss"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <p class="vps-card__name">VMiss</p>
+    <p class="vps-price">5加元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国洛杉矶</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，400GB流量/月</p>
+    <p>CMIN2，适合移动用户。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。左侧选“美国－洛杉矶－CMIN2”。</p>
+    <div class="vps-actions">
+      <p class="vps-code"><span class="vps-code__label">优惠码：</span><code>10%OFF</code></p>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://app.vmiss.com/aff.php?aff=3992">官网／注册入口</a>
+        <a href="../../tutorials/vmiss/">图文教程</a>
+
+--8<-- "includes/videos.md:vmiss"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <p class="vps-card__name">VMiss</p>
+    <p class="vps-price">5加元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国洛杉矶</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，500GB流量/月</p>
+    <p>9929，适合联通用户。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。左侧选“美国－洛杉矶－9929”。</p>
+    <div class="vps-actions">
+      <p class="vps-code"><span class="vps-code__label">优惠码：</span><code>10%OFF</code></p>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://app.vmiss.com/aff.php?aff=3992">官网／注册入口</a>
+        <a href="../../tutorials/vmiss/">图文教程</a>
+
+--8<-- "includes/videos.md:vmiss"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <p class="vps-card__name">VMiss</p>
+    <p class="vps-price">5加元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>香港／日本东京</span><span class="vps-line">普通线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，200Mbps带宽，500GB流量/月</p>
+    <p>国际带宽，BGP三网融合。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。左侧选“中国－香港－BGP”或“日本－东京－BGP”。</p>
+    <div class="vps-actions">
+      <p class="vps-code"><span class="vps-code__label">优惠码：</span><code>10%OFF</code></p>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://app.vmiss.com/aff.php?aff=3992">官网／注册入口</a>
+        <a href="../../tutorials/vmiss/">图文教程</a>
+
+--8<-- "includes/videos.md:vmiss"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <p class="vps-card__name">RackNerd</p>
+    <p class="vps-price is-hot">21.99美元/年</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>多个地点</span><span class="vps-line">普通线路</span></p>
+  <p class="vps-mark">适合初次练手，搭建备用应急节点</p>
+  <div class="vps-card__body">
+    <p>1核1GB，1Gbps带宽，<span class="vps-em">3TB流量/月</span></p>
+    <p>普通线路。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://my.racknerd.com/aff.php?aff=20372">官网／注册入口</a>
+
+--8<-- "includes/videos.md:racknerd"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+</div>
+
+<h3>120–350元/月 · 日本、香港精品线路</h3>
+
+<p class="vps-tier-note">按 2026 年 12 月 12 日标价，这一档大约是 160–270 元/月。Panstar 香港 HKPro Mini 为 23.99 美元/月，约 160 元。DMIT 东京、香港是 AS3 Premium TINY，流量双向计量，超额后暂停实例：东京 29.90 美元/月，约 200 元；香港 39.90 美元/月，约 267 元。是否可订购及最终金额以官网为准。</p>
+
+<div class="vps-list">
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">Panstar</p>
+      <p class="vps-card__alias">香港 HK Pro · Mini</p>
+    </div>
+    <p class="vps-price is-hot">23.99美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>香港</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>2核2GB，20GB，100Mbps带宽，<span class="vps-em">512GiB流量/月</span></p>
+    <p>电信 163PP，联通 4837/10099，移动 CMI。原生 IP，超额后共享 1Mbps。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a href="https://panstar.ai/activities?aff=DCAD1VCH">官方优惠码 领取网址</a>
+      </div>
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://panstar.ai/servers?regionId=10&nodeId=14&productId=34&planId=649&cycle=1&aff=DCAD1VCH">直达此套餐</a>
+        <a href="../../tutorials/panstar/">图文教程</a>
+
+--8<-- "includes/videos.md:panstar20260831"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">DMIT</p>
+      <p class="vps-card__alias">TYO.AS3.Pro.TINY</p>
+    </div>
+    <p class="vps-price is-hot">29.90美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>日本东京</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，20GB SSD，<span class="vps-em">1Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
+    <p>流量超额后暂停实例。Premium 精品线路，含 CN2 GIA。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。地区选 Tokyo，Premium → AS3 → TINY。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.dmit.io/aff.php?aff=25524">官网／注册入口</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">DMIT</p>
+      <p class="vps-card__alias">HKG.AS3.Pro.TINY</p>
+    </div>
+    <p class="vps-price is-hot">39.90美元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>中国香港</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，20GB SSD，<span class="vps-em">1Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
+    <p>流量超额后暂停实例。Premium 精品线路，含 CN2 GIA。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">按推荐配置选购。地区选 Hong Kong，Premium → AS3 → TINY。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://www.dmit.io/aff.php?aff=25524">官网／注册入口</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+</div>
+
+<h3>350元/月以上 · 指定地区精品线路</h3>
+
+<p class="vps-tier-note">适合有香港、新加坡或日本地区要求、预算较高的用户。留意月付与年付的实际支出差异。</p>
+
+<div class="vps-list">
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">搬瓦工（BWG）</p>
+      <p class="vps-card__alias">商务套餐</p>
+    </div>
+    <p class="vps-price">49.99美元/月<small>499.99美元/年</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>新加坡</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>2核2GB，<span class="vps-em">1.5Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
+    <p>CN2 GIA。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=173">直达此套餐</a>
+        <a href="../../tutorials/bwg/">图文教程</a>
+
+--8<-- "includes/videos.md:BWG-vps"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">搬瓦工（BWG）</p>
+      <p class="vps-card__alias">商务套餐</p>
+    </div>
+    <p class="vps-price">49.99美元/月<small>499.99美元/年</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>日本大阪</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>2核2GB，<span class="vps-em">1.5Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
+    <p>CN2 GIA。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=134">直达此套餐</a>
+        <a href="../../tutorials/bwg/">图文教程</a>
+
+--8<-- "includes/videos.md:BWG-vps"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">搬瓦工（BWG）</p>
+      <p class="vps-card__alias">商务套餐</p>
+    </div>
+    <p class="vps-price">89.99美元/月<small>899.99美元/年</small></p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>香港</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>2核2GB，<span class="vps-em">1Gbps带宽</span>，<span class="vps-em">500GB流量/月</span></p>
+    <p>CN2 GIA / 9929 / CMIN2。</p>
+  </div>
+  <div class="vps-card__foot">
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=95">直达此套餐</a>
+        <a href="../../tutorials/bwg/">图文教程</a>
+
+--8<-- "includes/videos.md:BWG-vps"
+
+      </div>
+    </div>
+  </div>
+</article>
+
+</div>
+
+</div>
