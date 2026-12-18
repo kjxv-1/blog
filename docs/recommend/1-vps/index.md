@@ -457,6 +457,29 @@ hide:
 
 <article class="vps-card">
   <div class="vps-card__top">
+    <div>
+      <p class="vps-card__name">ZoroCloud</p>
+      <p class="vps-card__alias">US-CERA-Plus</p>
+    </div>
+    <p class="vps-price">69元/月</p>
+  </div>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国洛杉矶</span><span class="vps-line">精品线路</span></p>
+  <div class="vps-card__body">
+    <p>1核1GB，20GB NVMe，100Mbps带宽，<span class="vps-em">1000GB流量/月</span></p>
+    <p>电信、联通、移动回程 CN2 GIA。50G 防御。</p>
+  </div>
+  <div class="vps-card__foot">
+    <p class="vps-card__tag">含 1 个 IPv4。机器 39 元，IP 30 元，合计 69 元。</p>
+    <div class="vps-actions">
+      <div class="vps-actions__row">
+        <a class="vps-primary" href="https://my.zorocloud.com/aff.php?aff=3032&pid=37">直达此套餐</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="vps-card">
+  <div class="vps-card__top">
     <p class="vps-card__name">华纳云</p>
     <p class="vps-price">70.4元/月<small>140.80元/季度</small></p>
   </div>
