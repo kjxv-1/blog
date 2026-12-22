@@ -10,8 +10,6 @@ tags: [住宅IP购买与首次使用教程]
 pin: true
 ---
 
-<!-- 上一版在同目录 index.md.bak。若要恢复，用该文件换回 index.md。 -->
-
 [← 返回住宅 IP 推荐表](../../../recommend/3-isp/index.md)
 
 # NodeMach 住宅 IP：产品介绍与初次购买

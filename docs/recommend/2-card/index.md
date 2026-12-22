@@ -4,8 +4,6 @@ hide:
   - toc
 ---
 
-<!-- 上一版排版在同目录 index.md.bak。若要恢复，用该文件换回 index.md。 -->
-
 <style>
   .md-content__inner:has(.card-page) { max-width: 1080px !important; margin: 0 auto !important; }
   .md-content .card-page h1 { margin: 0 0 0.35rem; font-size: 26px; font-weight: 700; line-height: 1.35; text-align: center !important; }
