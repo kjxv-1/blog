@@ -599,17 +599,17 @@ hide:
       <p class="vps-card__name">搬瓦工（BWG）</p>
       <p class="vps-card__alias">基础套餐</p>
     </div>
-    <p class="vps-price">49.99美元/年</p>
+    <p class="vps-price">52.99美元/半年<small>99.99美元/年</small></p>
   </div>
-  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国等6个机房</span><span class="vps-line">普通线路</span></p>
+  <p class="vps-region"><span><span class="vps-region__label">地区：</span>美国等5个机房</span><span class="vps-line">普通线路</span></p>
   <div class="vps-card__body">
-    <p>2核1GB，1Gbps带宽，<span class="vps-em">1000GB流量/月</span></p>
+    <p>3核2GB，40GB SSD，1Gbps带宽，<span class="vps-em">2000GB流量/月</span></p>
     <p>多数机房为本地对等，部分机房有到中国的经济型直连。</p>
   </div>
   <div class="vps-card__foot">
     <div class="vps-actions">
       <div class="vps-actions__row">
-        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=44">直达此套餐</a>
+        <a class="vps-primary" href="https://bwh81.net/aff.php?aff=81595&pid=45">直达此套餐</a>
         <a href="../../tutorials/bwg/">图文教程</a>
 
 --8<-- "includes/videos.md:BWG-vps"
