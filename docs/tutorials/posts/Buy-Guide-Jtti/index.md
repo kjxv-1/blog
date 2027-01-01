@@ -10,8 +10,6 @@ tags: [VPS购买与首次使用教程]
 pin: true
 ---
 
-<!-- 上一版在同目录 index.md.bak。若要恢复，用该文件换回 index.md。 -->
-
 [← 返回 VPS 推荐表](../../../recommend/1-vps/index.md)
 
 # JTTI 轻量云：选购与连接

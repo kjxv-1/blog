@@ -11,8 +11,6 @@ pin: false
 draft: false
 ---
 
-<!-- 上一版在同目录 index.md.bak。若要恢复，用该文件换回 index.md。 -->
-
 # Cloudflare CDN 中转
 
 客户端先连 Cloudflare，再由 Cloudflare 转到 VPS。下面按 VLESS＋WebSocket＋TLS 来看。操作截图是 2022 年的界面。
