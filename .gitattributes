@@ -1,0 +1,43 @@
+* text=auto eol=lf
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.bmp binary
+*.avif binary
+*.tif binary
+*.tiff binary
+*.psd binary
+
+# Fonts
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+
+# Media, archives & binary documents
+*.mp4 binary
+*.mov binary
+*.webm binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.pdf binary
+*.zip binary
+*.tar binary
+*.gz binary
+*.7z binary
+*.rar binary
+*.xlsx binary
+*.docx binary
+*.pptx binary
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.pyc binary

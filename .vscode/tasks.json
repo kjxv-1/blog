@@ -1,0 +1,66 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Blog: 本地预览 (MkDocs Serve)",
+      "type": "process",
+      "command": "C:\\Users\\Administrator\\.venvs\\blog\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "mkdocs",
+        "serve",
+        "-a",
+        "127.0.0.1:8000"
+      ],
+      "linux": {
+        "command": "/config/.venvs/blog/bin/python",
+        "args": [
+          "-m",
+          "mkdocs",
+          "serve",
+          "-a",
+          "0.0.0.0:8000"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Blog: 运行教程测试 (unittest)",
+      "type": "process",
+      "command": "C:\\Users\\Administrator\\.venvs\\blog\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "linux": {
+        "command": "/config/.venvs/blog/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "group": "test"
+    }
+  ]
+}
